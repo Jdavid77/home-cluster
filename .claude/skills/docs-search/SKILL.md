@@ -23,7 +23,7 @@ If the tool returns `Not Found`, that product isn't indexed. Say so and answer f
 - `limit`: 6 for how-to questions, 4 for exact lookups. Results are reranked, so the right page is nearly always in the top 4 (eval: 100% at 4, 87% at 1). Docs sites repeat sections across pages, so results can include duplicates.
 - One topic per query; run several queries for multi-part questions.
 - If results are mostly general overview pages, search again with the product's own term for the feature (e.g. "failover" rather than "fall back when a provider fails").
-- Search returns only the best chunk of each page. To read more of a page (e.g. a complete YAML example), call `doc2vec_get_chunks` with `filePath` set to the result's URL, plus the same `productName` and `version`. Use `startIndex` and `endIndex` (0-based) to limit long pages.
+- Search can return several chunks of the same page, which are different passages of it, not duplicates. To read more of a page (e.g. a complete YAML example), call `doc2vec_get_chunks` with `filePath` set to the result's URL, plus the same `productName` and `version`. Use `startIndex` and `endIndex` (0-based) to limit long pages.
 
 ## Answering
 

@@ -23,8 +23,9 @@ spec:
       OPENAI_MODEL: qwen3-embedding
       # Required by the server, ignored by llama.cpp
       OPENAI_API_KEY: unused
-      # Keep only the best chunk of each page, so results are distinct pages
-      ONE_CHUNK_PER_PAGE: "true"
+      # Off so a book (one PDF = one page) can return several passages. On the
+      # agentgateway eval it cost nothing: recall@1 0.867 and recall@4 1.0 both ways.
+      ONE_CHUNK_PER_PAGE: "false"
       # Rerank through the llm gateway, which swaps the gateway key (OPENROUTER_API_KEY) for the real OpenRouter key
       RERANKER: openrouter
       # API base: doc2vec appends /rerank, so requests hit the openrouter-rerank route (POST /v1/rerank)
