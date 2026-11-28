@@ -27,7 +27,6 @@ spec:
               FB_DATABASE: /config/filebrowser.db
               FB_ROOT: /srv
               FB_LOG: stdout
-              FB_NOAUTH: "true"
             probes:
               liveness: &probes
                 enabled: true
@@ -82,27 +81,10 @@ spec:
     persistence:
       config:
         existingClaim: filebrowser
-      youtube:
+      # The whole NAS share; the old per-folder mounts keep their /srv/<name> paths
+      k8s:
         type: nfs
         server: 192.168.1.84
-        path: /k8s/youtube
+        path: /k8s
         globalMounts:
-          - path: /srv/youtube
-      ebooks:
-        type: nfs
-        server: 192.168.1.84
-        path: /k8s/ebooks
-        globalMounts:
-          - path: /srv/ebooks
-      photos:
-        type: nfs
-        server: 192.168.1.84
-        path: /k8s/photos
-        globalMounts:
-          - path: /srv/photos
-      confidential:
-        type: nfs
-        server: 192.168.1.84
-        path: /k8s/confidential
-        globalMounts:
-          - path: /srv/confidential
+          - path: /srv
