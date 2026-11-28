@@ -1,0 +1,33 @@
+# doc2vec config for the books in the NAS folder rag-book-ingests, mounted at
+# /books. Embeddings must match config/config.yaml and the MCP server (same
+# model and dimension). Every book goes in the books_latest collection, so the
+# docs-search skill finds them all as product "books"; to add one, upload the
+# PDF to the folder.
+name: Books
+# Books rarely change, and unchanged files are skipped by content hash
+schedule: "0 5 * * 0"
+embedding:
+  provider: openai
+  dimension: 1024
+  openai:
+    api_key: unused
+    model: qwen3-embedding
+    base_url: http://qwen3-embedding.automation.svc.cluster.local:8080/v1
+
+sources:
+  - type: local_directory
+    product_name: books
+    version: latest
+    path: /books
+    include_extensions:
+      - .pdf
+    recursive: true
+    # In characters of extracted text; 10 MB is the README's figure for PDFs
+    max_size: 10485760
+    database_config:
+      type: qdrant
+      params:
+        qdrant_url: http://qdrant.automation.svc.cluster.local
+        qdrant_port: 6333
+        collection_name: books_latest
+        keyword_index: true

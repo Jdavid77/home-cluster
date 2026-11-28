@@ -10,6 +10,7 @@ configMapGenerator:
   - name: doc2vec-configs
     files:
       - config/config.yaml
+      - config/books.yaml
 generatorOptions:
   disableNameSuffixHash: true
   annotations:

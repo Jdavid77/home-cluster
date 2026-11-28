@@ -96,7 +96,8 @@ spec:
                   failureThreshold: 30
             securityContext:
               runAsNonRoot: true
-              runAsUser: 1000
+              # Owner of the books in rag-book-ingests: filebrowser uploads them as 1002, mode 0600
+              runAsUser: 1002
               runAsGroup: 1000
               allowPrivilegeEscalation: false
               capabilities:
@@ -142,14 +143,16 @@ spec:
             app:
               - path: /tmp
 
+      # Only the books picked for the RAG, uploaded through filebrowser
       books:
         type: nfs
         server: 192.168.1.84
-        path: /k8s/ebooks
+        path: /k8s/rag-book-ingests
         advancedMounts:
           *app:
             app:
               - path: /books
+                readOnly: true
 
       shm:
         type: emptyDir
