@@ -16,6 +16,10 @@ spec:
       doc2vec:
         # One scheduler only, and a restart kills any crawl in progress
         strategy: Recreate
+        pod:
+          # Same priority as the llmkube embedding pod, which otherwise preempts
+          # doc2vec when it scales up from zero for a crawl (equal priority can't preempt)
+          priorityClassName: llmkube-normal
         annotations:
           # Secret only: the controller hot-reloads the config ConfigMap, and a
           # restart on every config change would kill a running crawl.
