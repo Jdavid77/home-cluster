@@ -138,14 +138,24 @@ spec:
       tmp:
         type: emptyDir
         advancedMounts:
-          doc2vec:
+          *app:
             app:
               - path: /tmp
+
+      books:
+        type: nfs
+        server: 192.168.1.84
+        path: /k8s/ebooks
+        advancedMounts:
+          *app:
+            app:
+              - path: /books
+
       shm:
         type: emptyDir
         medium: Memory
         sizeLimit: 1Gi
         advancedMounts:
-          doc2vec:
+          *app:
             browser:
               - path: /dev/shm
