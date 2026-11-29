@@ -1,6 +1,6 @@
 ---
 name: docs-search
-description: Answer questions from the documentation and books indexed by doc2vec: the docs of agentgateway, kagent and llmkube, and the books, one collection per type (currently `books-platform`: "Agentic AI for Platform Engineering"). Use whenever the user asks how to configure, use or troubleshoot one of those products, asks what one of those books says, or asks to search the docs or books.
+description: Answer questions from the documentation and books indexed by doc2vec: the docs of agentgateway, kagent and llmkube, and books on platform engineering and agentic DevOps ("Agentic AI for Platform Engineering", "Agentic DevOps with Claude Code"). Use whenever the user asks how to configure, use or troubleshoot one of those products, asks what one of those books says, or asks to search the docs or books.
 ---
 
 # Docs search (doc2vec)
@@ -9,12 +9,18 @@ Search the indexed docs with the `doc2vec_query_documentation` MCP tool (served 
 
 ## Picking the product
 
-Docs are indexed with `product_name` = the product's lowercase name and `version` = `latest`, and productName + version select the collection. So:
+productName + version select the collection. version is always `latest`.
 
-- productName: the product the question is about, lowercase (e.g. `agentgateway`)
-- version: `latest`
+| productName | What's in it |
+|---|---|
+| `agentgateway` | agentgateway docs (Kubernetes) |
+| `kagent` | kagent docs |
+| `llmkube` | llmkube docs |
+| `books-platform` | Books: "Agentic AI for Platform Engineering", "Agentic DevOps with Claude Code" |
 
-Books are grouped by type, one collection each, productName `books-<type>`. The only type so far is `books-platform` (platform engineering). Pick the type the question is about; if it could be several, search each. Each book is one PDF, and its URL is `file:///books/<type>/<file>.pdf`.
+Pick the collection the question is about; if it could be several, search each. Docs collections are named after the product, lowercase. Book collections are `books-<type>`, one per subfolder of the NAS folder `rag-book-ingests`. Each book is one PDF, and its URL is `file:///books/<type>/<file>.pdf`, so pass `urlPathPrefix` with a book's URL to search only that book.
+
+When a collection or book is added to doc2vec, add it to this table and to the description.
 
 If the tool returns `Not Found`, that product isn't indexed. Say so and answer from other sources only if the user agrees; don't keep guessing names.
 
