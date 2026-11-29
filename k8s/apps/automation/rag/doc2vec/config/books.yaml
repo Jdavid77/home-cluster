@@ -1,8 +1,8 @@
 # doc2vec config for the books in the NAS folder rag-book-ingests, mounted at
 # /books. Embeddings must match config/websites.yaml and the MCP server (same
-# model and dimension). Every book goes in the books_latest collection, so the
-# docs-search skill finds them all as product "books"; to add one, upload the
-# PDF to the folder.
+# model and dimension). Each subfolder is one type of book with its own source
+# and collection, product "books-<subfolder>" for the docs-search skill; to add
+# a book, upload the PDF to its subfolder. For a new type, add a source here.
 name: Books
 # Books rarely change, and unchanged files are skipped by content hash
 schedule: "0 5 * * 0"
@@ -16,9 +16,9 @@ embedding:
 
 sources:
   - type: local_directory
-    product_name: books
+    product_name: books-platform
     version: latest
-    path: /books
+    path: /books/platform
     include_extensions:
       - .pdf
     recursive: true
@@ -29,5 +29,5 @@ sources:
       params:
         qdrant_url: http://qdrant.automation.svc.cluster.local
         qdrant_port: 6333
-        collection_name: books_latest
+        collection_name: books-platform_latest
         keyword_index: true

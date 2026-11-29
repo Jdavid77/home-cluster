@@ -1,6 +1,6 @@
 ---
 name: docs-search
-description: Answer questions from the documentation and books indexed by doc2vec: the docs of agentgateway, kagent and llmkube, and the books in the `books` collection (currently "Agentic AI for Platform Engineering"). Use whenever the user asks how to configure, use or troubleshoot one of those products, asks what one of those books says, or asks to search the docs or books.
+description: Answer questions from the documentation and books indexed by doc2vec: the docs of agentgateway, kagent and llmkube, and the books, one collection per type (currently `books-platform`: "Agentic AI for Platform Engineering"). Use whenever the user asks how to configure, use or troubleshoot one of those products, asks what one of those books says, or asks to search the docs or books.
 ---
 
 # Docs search (doc2vec)
@@ -14,7 +14,7 @@ Docs are indexed with `product_name` = the product's lowercase name and `version
 - productName: the product the question is about, lowercase (e.g. `agentgateway`)
 - version: `latest`
 
-Books are the exception: every book is in one collection, productName `books`, so a search covers them all. Each book is one PDF, and its URL is `file:///books/<file>.pdf`.
+Books are grouped by type, one collection each, productName `books-<type>`. The only type so far is `books-platform` (platform engineering). Pick the type the question is about; if it could be several, search each. Each book is one PDF, and its URL is `file:///books/<type>/<file>.pdf`.
 
 If the tool returns `Not Found`, that product isn't indexed. Say so and answer from other sources only if the user agrees; don't keep guessing names.
 
