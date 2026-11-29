@@ -36,7 +36,9 @@ spec:
         cronjob:
           concurrencyPolicy: Forbid
           timeZone: Europe/Lisbon
-          schedule: "0 22 * * *"
+          # Every 6h from 01:00, so a run lands an hour after the midnight
+          # VolSync/backup wave, which fragments etcd; runs with nothing to do are no-ops
+          schedule: "0 1-23/6 * * *"
           successfulJobsHistory: 1
           failedJobsHistory: 1
           backoffLimit: 0
