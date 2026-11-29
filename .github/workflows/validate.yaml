@@ -11,7 +11,7 @@ on:
       - main
     paths:
       - k8s/**
-      - .flux-schema.yaml
+      - .fluxschema.yaml
   schedule:
     - cron: 0 */12 * * * # Every 12 hours
   push:
