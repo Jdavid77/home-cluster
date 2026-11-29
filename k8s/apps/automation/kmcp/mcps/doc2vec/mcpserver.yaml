@@ -18,7 +18,7 @@ spec:
       PORT: "3001"
       VECTOR_DB_TYPE: qdrant
       QDRANT_URL: http://qdrant.automation.svc.cluster.local:6333
-      # Queries must be embedded with the crawler's model (config/config.yaml)
+      # Queries must be embedded with the crawler's model (config/websites.yaml)
       OPENAI_BASE_URL: http://qwen3-embedding.automation.svc.cluster.local:8080/v1
       OPENAI_MODEL: qwen3-embedding
       # Required by the server, ignored by llama.cpp

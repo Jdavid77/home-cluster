@@ -9,7 +9,7 @@ configMapGenerator:
   # reusing it would race that Kustomization's garbage collection.
   - name: doc2vec-configs
     files:
-      - config/config.yaml
+      - config/websites.yaml
       - config/books.yaml
 generatorOptions:
   disableNameSuffixHash: true

@@ -1,5 +1,5 @@
 # doc2vec config for the books in the NAS folder rag-book-ingests, mounted at
-# /books. Embeddings must match config/config.yaml and the MCP server (same
+# /books. Embeddings must match config/websites.yaml and the MCP server (same
 # model and dimension). Every book goes in the books_latest collection, so the
 # docs-search skill finds them all as product "books"; to add one, upload the
 # PDF to the folder.
