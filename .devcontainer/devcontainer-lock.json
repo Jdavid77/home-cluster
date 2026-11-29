@@ -1,0 +1,9 @@
+{
+  "features": {
+    "ghcr.io/roul/devcontainer-features/bitwarden-cli:1": {
+      "version": "1.0.1",
+      "resolved": "ghcr.io/roul/devcontainer-features/bitwarden-cli@sha256:1de09a6fcf3c58095a633ae3019328193c7119dbbbbaf24037b201195e0a8b25",
+      "integrity": "sha256:1de09a6fcf3c58095a633ae3019328193c7119dbbbbaf24037b201195e0a8b25"
+    }
+  }
+}

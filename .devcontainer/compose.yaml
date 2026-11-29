@@ -1,0 +1,48 @@
+services:
+  dev:
+    image: mcr.microsoft.com/devcontainers/base:ubuntu
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/home-cluster:cached
+    # BW_CLIENTID and BW_CLIENTSECRET for the Vaultwarden login
+    env_file: .env
+    # Tailscale's network namespace, so the tailnet and subnet routes work here
+    network_mode: service:tailscale
+    depends_on:
+      tailscale:
+        condition: service_healthy
+
+  tailscale:
+    image: tailscale/tailscale:stable
+    hostname: home-cluster-devcontainer
+    # TS_AUTHKEY
+    env_file: .env
+    environment:
+      TS_EXTRA_ARGS: --accept-routes
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_AUTH_ONCE: "true"
+      TS_ACCEPT_DNS: "true"
+      TS_USERSPACE: "false"
+      TS_ENABLE_HEALTH_CHECK: "true"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    # Kernel networking needs the TUN device
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    volumes:
+      # Keeps the node logged in across restarts
+      - tailscale-state:/var/lib/tailscale
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - -q
+        - --spider
+        - http://127.0.0.1:9002/healthz
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+volumes:
+  tailscale-state:
