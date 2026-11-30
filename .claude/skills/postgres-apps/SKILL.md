@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Scales the apps whose database is on the NAS Postgres (`192.168.1.84:5432`), for Postgres maintenance such as the [major upgrade runbook](../../../docs/runbooks/nas-postgres-major-upgrade.md). Everything else in the cluster keeps running.
 
-The apps are the ones with `postgres` in `DEPENDS_ON`, in the `keda/dependencies` component (`k8s/components/keda/dependencies`). The component gives each workload in `KEDA_TARGETS` a ScaledObject that follows the `postgres` blackbox probe. The script finds them on the cluster by that probe in the trigger query, and scales them by pausing KEDA with the `autoscaling.keda.sh/paused-replicas` annotation.
+The apps are the ones with `postgres` in `DEPENDS_ON`, in the `keda` component (`k8s/components/keda`). The component gives each workload in `KEDA_TARGETS` a ScaledObject that follows the `postgres` blackbox probe. The script finds them on the cluster by that probe in the trigger query, and scales them by pausing KEDA with the `autoscaling.keda.sh/paused-replicas` annotation.
 
 ```sh
 .claude/skills/postgres-apps/scripts/postgres-apps.sh list|down|up

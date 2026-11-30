@@ -50,7 +50,7 @@ spec:
       name: kagent
       namespace: automation
   components:
-    - ../../../../components/keda/dependencies
+    - ../../../../components/keda
   postBuild:
     substitute:
       APP: kagent

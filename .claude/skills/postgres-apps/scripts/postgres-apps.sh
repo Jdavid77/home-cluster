@@ -15,7 +15,7 @@ MANAGER='postgres-apps'
 }
 
 # ScaledObjects whose trigger query names the postgres probe, i.e. apps with
-# "postgres" in DEPENDS_ON (k8s/components/keda/dependencies).
+# "postgres" in DEPENDS_ON (k8s/components/keda).
 # Prints: namespace name targetKind targetName paused-or-"-"
 scaledobjects() {
   kubectl get scaledobjects -A -o json | jq -r --arg a "$PAUSE" '.items[]

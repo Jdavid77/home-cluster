@@ -33,9 +33,9 @@ spec:
   components:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
-    - ../../../../components/keda/dependencies
+    - ../../../../components/keda
     - ../../../../components/middlewares/authentik
-    - ../../../../components/storage/dragonfly/emulated
+    - ../../../../components/storage/dragonfly
   postBuild:
     substitute:
       APP: *app

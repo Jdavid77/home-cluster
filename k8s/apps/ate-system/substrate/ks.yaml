@@ -108,7 +108,7 @@ spec:
       name: substrate
       namespace: ate-system
   components:
-    - ../../../../components/keda/dependencies
+    - ../../../../components/keda
   postBuild:
     substitute:
       APP: *app

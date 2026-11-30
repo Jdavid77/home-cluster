@@ -22,8 +22,8 @@ spec:
       name: curve-tracker
       namespace: default
   components:
-    - ../../../../components/storage/dragonfly/emulated
-    - ../../../../components/keda/dependencies
+    - ../../../../components/storage/dragonfly
+    - ../../../../components/keda
   postBuild:
     substitute:
       APP: curve-tracker

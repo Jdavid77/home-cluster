@@ -1,6 +1,6 @@
 # KEDA Conventions
 
-The `keda/dependencies` component scales an app to zero while any of its external dependencies is unreachable, and runs exactly `REPLICAS` pods when all of them are up. It is an on/off gate, not autoscaling: the HPA KEDA creates has min == max, so it never trips `KubeHpaMaxedOut`.
+The `keda` component scales an app to zero while any of its external dependencies is unreachable, and runs exactly `REPLICAS` pods when all of them are up. It is an on/off gate, not autoscaling: the HPA KEDA creates has min == max, so it never trips `KubeHpaMaxedOut`.
 
 Availability comes from Prometheus blackbox probes (`probe_success`) in `monitoring`.
 
@@ -8,7 +8,7 @@ Availability comes from Prometheus blackbox probes (`probe_success`) in `monitor
 
 ```yaml
 components:
-  - ../../../../components/keda/dependencies
+  - ../../../../components/keda
 postBuild:
   substitute:
     APP: *app

@@ -24,7 +24,7 @@ spec:
   components:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
-    - ../../../../components/keda/dependencies
+    - ../../../../components/keda
   postBuild:
     substitute:
       APP: *app
