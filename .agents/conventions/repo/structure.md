@@ -83,4 +83,4 @@ Used only when bootstrapping the cluster from scratch. Do not modify during norm
 
 ## NAS host (Docker Compose)
 
-The OpenMediaVault NAS runs its services with Docker Compose. They're in a separate repo, [omv-compose](https://github.com/Jdavid77/omv-compose), managed by the OMV compose plugin. Cluster apps keep their databases in its `postgres18` stack, and Immich uses `vectorchord`.
+The OpenMediaVault NAS runs its services with Docker Compose. They're in a separate repo, [omv-compose](https://github.com/Jdavid77/omv-compose), managed by the OMV compose plugin. Cluster apps keep their databases in its `postgres19` stack, and Immich uses `vectorchord`.
