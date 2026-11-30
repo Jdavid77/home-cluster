@@ -16,7 +16,7 @@ spec:
       imagePullSecrets:
         - name: gh-secret
     controllers:
-      *app :
+      *app:
         type: cronjob
         cronjob:
           concurrencyPolicy: Forbid
@@ -29,7 +29,7 @@ spec:
           app:
             image:
               repository: ghcr.io/jdavid77/pdf2md
-              tag: v2026.11.30.01 # {"$imagepolicy": "automation:pdf2md:tag"}
+              tag: v2026.11.30.02 # {"$imagepolicy": "automation:pdf2md:tag"}
             securityContext:
               runAsNonRoot: true
               runAsUser: 1002
