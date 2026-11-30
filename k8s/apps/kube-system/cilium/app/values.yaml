@@ -1,42 +1,76 @@
-autoDirectNodeRoutes: true
-bandwidthManager:
-  bbr: true
-  enabled: true
-bpf:
-  datapathMode: netkit
-  masquerade: true
-bpfClockProbe: true
-cgroup:
-  automount:
-    enabled: false
-  hostRoot: /sys/fs/cgroup
+# ---------------------------------------------------------------------------
+# Cluster identity
+# ---------------------------------------------------------------------------
 cluster:
   id: 1
   name: main
-devices: "eth+ en+"
-enableIPv4BIGTCP: true
-endpointRoutes:
-  enabled: true
-envoy:
-  enabled: false
-externalIPs:
-  enabled: true
-ipam:
-  mode: kubernetes
+
+# ---------------------------------------------------------------------------
+# Kubernetes API access
+# ---------------------------------------------------------------------------
+k8sServiceHost: 127.0.0.1
+k8sServicePort: 7445
+
+# ---------------------------------------------------------------------------
+# Routing and IP addressing
+# ---------------------------------------------------------------------------
+routingMode: "native"
+autoDirectNodeRoutes: true
 ipv4:
   enabled: true
 ipv4NativeRoutingCIDR: 10.244.0.0/16
-k8sServiceHost: 127.0.0.1
-k8sServicePort: 7445
+ipam:
+  mode: kubernetes
+endpointRoutes:
+  enabled: true
+devices: "eth+ en+"
+
+# ---------------------------------------------------------------------------
+# Service load balancing (kube-proxy replacement)
+# ---------------------------------------------------------------------------
 kubeProxyReplacement: true
+socketLB:
+  enabled: true
+  hostNamespaceOnly: false
+loadBalancer:
+  mode: dsr
+
+# ---------------------------------------------------------------------------
+# LoadBalancer IPs on the LAN
+# ---------------------------------------------------------------------------
 l2announcements:
   enabled: true
   leaseDuration: 45s
   leaseRenewDeadline: 15s
   leaseRetryPeriod: 5s
+
+# ---------------------------------------------------------------------------
+# Datapath performance
+# ---------------------------------------------------------------------------
+bpf:
+  datapathMode: netkit
+  masquerade: true
+bpfClockProbe: true
+enableIPv4BIGTCP: true
+bandwidthManager:
+  enabled: true
+  bbr: true
 pmtuDiscovery:
   enabled: true
-routingMode: "native"
+
+# ---------------------------------------------------------------------------
+# L7 proxy
+# ---------------------------------------------------------------------------
+envoy:
+  enabled: false
+
+# ---------------------------------------------------------------------------
+# Talos compatibility
+# ---------------------------------------------------------------------------
+cgroup:
+  automount:
+    enabled: false
+  hostRoot: /sys/fs/cgroup
 securityContext:
   capabilities:
     ciliumAgent:
@@ -56,6 +90,3 @@ securityContext:
       - NET_ADMIN
       - SYS_ADMIN
       - SYS_RESOURCE
-socketLB:
-  enabled: true
-  hostNamespaceOnly: false
