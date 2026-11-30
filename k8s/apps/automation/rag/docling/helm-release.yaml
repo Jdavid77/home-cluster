@@ -1,0 +1,82 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app docling
+spec:
+  interval: 15m
+  timeout: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  maxHistory: 2
+  values:
+    controllers:
+      # Converts each .pdf in rag-book-ingests into <book>/<book>.md next to it,
+      # which doc2vec indexes. Skips converted ones.
+      *app :
+        type: cronjob
+        cronjob:
+          concurrencyPolicy: Forbid
+          timeZone: Europe/Lisbon
+          # Hourly, so an upload is ready before the Sunday 05:00 crawl or a manual run
+          schedule: "30 * * * *"
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          backoffLimit: 0
+        containers:
+          app:
+            # Only for the docling CLI and the layout and table models baked into it
+            image:
+              repository: ghcr.io/docling-project/docling-serve-cpu
+              tag: v1.40.0@sha256:b41479e52136ae0d0d9aeb1fa68fcb49f022393b3b6472a080c3d7359c7052b6
+            # Written to a temporary folder first, so a failed run is retried next hour
+            command:
+              - sh
+              - -c
+              - |
+                for f in /books/*/*.pdf; do
+                  [ -e "$f" ] || continue
+                  d="${f%.pdf}"
+                  [ -d "$d" ] && continue
+                  rm -rf "$d.tmp"
+                  docling "$f" \
+                    --to md \
+                    --image-export-mode placeholder \
+                    --no-ocr \
+                    --device cpu \
+                    --num-threads 4 \
+                    --artifacts-path /opt/app-root/src/.cache/docling/models \
+                    --output "$d.tmp" \
+                    && mv "$d.tmp" "$d"
+                done
+            workingDir: /tmp
+            env:
+              HOME: /tmp
+              HF_HUB_OFFLINE: "1"
+            securityContext:
+              runAsUser: 1002
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+            resources:
+              requests:
+                cpu: "1"
+                memory: 2Gi
+              limits:
+                memory: 8Gi
+    persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+      # Read-write: the Markdown is written next to each .pdf
+      books:
+        type: nfs
+        server: 192.168.1.84
+        path: /k8s/rag-book-ingests
+        globalMounts:
+          - path: /books

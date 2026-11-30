@@ -1,0 +1,72 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app epub2md
+spec:
+  interval: 15m
+  timeout: 5m
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+    namespace: flux-system
+  maxHistory: 2
+  values:
+    controllers:
+      # Converts each .epub in rag-book-ingests into a folder of chapter
+      # Markdown files next to it, which doc2vec indexes. Skips converted ones.
+      *app :
+        type: cronjob
+        cronjob:
+          concurrencyPolicy: Forbid
+          timeZone: Europe/Lisbon
+          # Hourly, so an upload is ready before the Sunday 05:00 crawl or a manual run
+          schedule: "0 * * * *"
+          successfulJobsHistory: 1
+          failedJobsHistory: 1
+          backoffLimit: 0
+        containers:
+          app:
+            image:
+              repository: docker.io/library/node
+              tag: 26.13.1-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+            command:
+              - sh
+              - -c
+              - |
+                for f in /books/*/*.epub; do
+                  [ -e "$f" ] || continue
+                  [ -d "${f%.epub}" ] && continue
+                  npx --yes epub2md@1.6.6 "$f"
+                done
+            workingDir: /tmp
+            env:
+              HOME: /tmp
+              npm_config_cache: /tmp/.npm
+              npm_config_update_notifier: "false"
+            securityContext:
+              runAsNonRoot: true
+              runAsUser: 1002
+              runAsGroup: 1000
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+            resources:
+              requests:
+                cpu: 50m
+                memory: 128Mi
+              limits:
+                memory: 1Gi
+    persistence:
+      tmp:
+        type: emptyDir
+        globalMounts:
+          - path: /tmp
+      # Read-write: the chapters are written next to each .epub
+      books:
+        type: nfs
+        server: 192.168.1.84
+        path: /k8s/rag-book-ingests
+        globalMounts:
+          - path: /books
