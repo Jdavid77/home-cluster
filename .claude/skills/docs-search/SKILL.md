@@ -18,7 +18,7 @@ productName + version select the collection. version is always `latest`.
 | `llmkube` | llmkube docs |
 | `books-platform` | Books: "Agentic AI for Platform Engineering", "Agentic DevOps with Claude Code" |
 
-Pick the collection the question is about; if it could be several, search each. Docs collections are named after the product, lowercase. Book collections are `books-<type>`, one per subfolder of the NAS folder `rag-book-ingests`. A PDF book is one file, `file:///books/<type>/<file>.pdf`. An EPUB book is a folder of chapter Markdown files, `file:///books/<type>/<book>/<NN-chapter>.md`. Pass `urlPathPrefix` with the PDF's URL or the EPUB folder's URL to search only that book.
+Pick the collection the question is about; if it could be several, search each. Docs collections are named after the product, lowercase. Book collections are `books-<type>`, one per subfolder of the NAS folder `rag-book-ingests`. Every book is indexed as Markdown in a folder named after it: a PDF book is one file, `file:///books/<type>/<book>/<book>.md`, and an EPUB book is one file per chapter, `file:///books/<type>/<book>/<NN-chapter>.md`. Pass `urlPathPrefix` with the book's folder URL to search only that book.
 
 When a collection or book is added to doc2vec, add it to this table and to the description.
 
@@ -41,6 +41,6 @@ If the tool returns `Not Found`, that product isn't indexed. Say so and answer f
 - Never put URLs in the body of the answer. Mark each claim with a plain-text numbered reference such as `[Link 1]`, reusing the number when citing the same page again.
 - End with a `## References` section that lists each referenced page, one per line, as `[Link 1] [Page name](URL)`.
 - For EPUB books, each chapter has its own URL: cite it like a docs page, as `[Link 1] <Book title>, <chapter> (URL)`.
-- For PDF books, every passage has the same URL, so number each cited book page instead, using the page from the `[Topic: <book> > Page N]` line, and list it as `[Link 1] <Book title>, p. N (URL)`. Use the PDF page from the Topic line, not the page number printed in the passage text.
+- For PDF books, every passage has the same URL and there are no page numbers, so number each cited section instead, using the heading from the `[Topic: ...]` line, and list it as `[Link 1] <Book title>, <section> (URL)`.
 - Results come ordered by "Relevance" (the reranker's score); "Distance" is the vector similarity before reranking. Higher is better for both, but use them only to order results: unrelated passages can still score high, so judge relevance from the text. If results show only "Distance", reranking failed and the order is plain vector search.
 - If the snippets don't cover the question, say so instead of answering from memory.
