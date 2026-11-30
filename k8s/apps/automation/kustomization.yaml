@@ -10,7 +10,6 @@ resources:
   - ./kmcp/ks.yaml
   - ./agentgateway/ks.yaml
   - ./llmkube/ks.yaml
-  - ./whisper/ks.yaml
   - ./rag/ks.yaml
 components:
   - ../../components/alerts/alertmanager
