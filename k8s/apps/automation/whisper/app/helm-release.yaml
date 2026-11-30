@@ -51,7 +51,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ggml-org/whisper.cpp
-              tag: main-vulkan@sha256:d9107cdc971bdc11c08e5ae2864c3e0b3c8238f88f747e169a554052f621b8cc
+              tag: main-vulkan@sha256:64a757ea75d9814c913351d0015347112747f2b631410341583079e9c0d3d259
             # OpenAI-compatible transcription for Mealie: it posts mp3 to
             # /v1/audio/transcriptions and reads {"text": ...}.
             command:
