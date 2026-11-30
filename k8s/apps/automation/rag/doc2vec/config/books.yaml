@@ -2,9 +2,8 @@
 # /books. Embeddings must match config/websites.yaml and the MCP server (same
 # model and dimension). Each subfolder is one type of book with its own source
 # and collection, product "books-<subfolder>" for the docs-search skill; to add
-# a book, upload the PDF or EPUB to its subfolder; the docling and epub2md
-# CronJobs convert it to Markdown next to it, and only the Markdown is indexed.
-# For a new type, add a source here.
+# a book, upload the PDF or EPUB to its subfolder (the epub2md CronJob converts
+# an EPUB to Markdown chapters). For a new type, add a source here.
 name: Books
 # Books rarely change, and unchanged files are skipped by content hash
 schedule: "0 5 * * 0"
@@ -22,7 +21,8 @@ sources:
     version: latest
     path: /books/platform
     include_extensions:
-      # Converted from .pdf by docling and from .epub by epub2md
+      - .pdf
+      # Chapters converted from .epub by the epub2md CronJob
       - .md
     recursive: true
     # In characters of extracted text; 10 MB is the README's figure for PDFs
