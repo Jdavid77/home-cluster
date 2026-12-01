@@ -13,12 +13,19 @@ spec:
     name: *app
     namespace: flux-system
   values:
+    # ---------------------------------------------------------------------------
+    # Controller
+    # ---------------------------------------------------------------------------
     controller:
       replicas: 2
       pdb:
         enabled: true
       substrateClientCertificate:
         enabled: true
+
+    # ---------------------------------------------------------------------------
+    # UI
+    # ---------------------------------------------------------------------------
     ui:
       httpRoute:
         enabled: true
@@ -33,35 +40,49 @@ spec:
               - path:
                   type: PathPrefix
                   value: /
+
+    # ---------------------------------------------------------------------------
+    # Substrate sandbox
+    # ---------------------------------------------------------------------------
     substrateWorkerPool:
       create: true
       workerImage: "ghcr.io/kagent-dev/substrate/ateworker-gvisor:v1.0.1"
-    # Shared Harness for all agents. Chart 1.0.0 has no `harnesses` values yet
-    # (added on main after the release); switch to them once a newer chart ships.
-    extraObjects:
-      - apiVersion: api.kagent.dev/v1alpha3
-        kind: Harness
-        metadata:
-          name: kagent-default
-        spec:
-          kagent: {}
-          substrate:
-            workerPoolRef:
-              name: kagent-default
-            snapshotPolicy:
-              location: gs://agent-snapshots/kagent/
+
+    # ---------------------------------------------------------------------------
+    # Harness
+    # ---------------------------------------------------------------------------
+    # Shared Harness for all agents: only kagent-default, not the chart's codex and claude ones
+    harnesses:
+      enabled: true
+      snapshotLocation: gs://agent-snapshots/kagent/
+      codex:
+        enabled: false
+      claude:
+        enabled: false
+
+    # ---------------------------------------------------------------------------
+    # LLM provider
+    # ---------------------------------------------------------------------------
     providers:
       default: openAI
       openAI:
         provider: OpenAI
-        # Alias resolved by agentgateway (AgentgatewayModel "default"), which also holds the provider key
+        # Placeholder: agentgateway's openrouter-claude-haiku backend replaces it with the real model and holds the provider key
         model: default
         apiKeySecretRef: null
         apiKeySecretKey: null
         config:
           baseUrl: http://llm.automation.svc.cluster.local/v1
+
+    # ---------------------------------------------------------------------------
+    # Tools
+    # ---------------------------------------------------------------------------
     kagent-tools:
       enabled: true
+
+    # ---------------------------------------------------------------------------
+    # Sessions
+    # ---------------------------------------------------------------------------
     # Every alert creates a triage session; expire idle ones after a day instead of a week
     config:
       sessions:
