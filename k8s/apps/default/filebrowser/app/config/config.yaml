@@ -1,0 +1,19 @@
+server:
+  sources:
+    # The whole NAS share
+    - path: /srv
+      config:
+        defaultEnabled: true
+  database:
+    path: /home/filebrowser/data/database.sqlite
+  # Thumbnails, archive temp files and the search index, on an emptyDir
+  cacheDir: /cache
+  # Keeps the preview cache under the 5Gi emptyDir limit, leaving room for the index
+  cacheDirMaxSizeMB: 3072
+http:
+  port: 80
+auth:
+  methods:
+    password:
+      enabled: true
+
