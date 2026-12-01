@@ -22,8 +22,7 @@ spec:
       OPENAI_MODEL: qwen3-embedding
       # Required by the server, ignored by llama.cpp
       OPENAI_API_KEY: unused
-      # Off so a book (one PDF = one page) can return several passages. On the
-      # agentgateway eval it cost nothing: recall@1 0.867 and recall@4 1.0 both ways.
+      # Off so a book (one PDF = one page) can return several passages
       ONE_CHUNK_PER_PAGE: "false"
       # Rerank through the llm gateway, which swaps the gateway key (OPENROUTER_API_KEY) for the real OpenRouter key
       RERANKER: openrouter
