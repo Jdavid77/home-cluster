@@ -29,7 +29,7 @@ spec:
       RERANKER: openrouter
       # API base: doc2vec appends /rerank, so requests hit the openrouter-rerank route (POST /openrouter/rerank-5-pro/rerank)
       RERANK_BASE_URL: http://llm.automation.svc.cluster.local/openrouter/rerank-5-pro
-      # nemotron-3.5-rerank-8b is only on OpenRouter as :free, whose safety screening rejects docs with shell/YAML examples (HTTP 422)
+      # The openrouter-rerank backend replaces the model; doc2vec turns reranking off without one, and logs it at startup
       RERANK_MODEL: cohere/rerank-5-pro
     secretRefs:
       - name: doc2vec-mcp-secret
