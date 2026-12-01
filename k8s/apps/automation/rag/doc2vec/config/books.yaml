@@ -1,7 +1,7 @@
 # doc2vec config for the books in the NAS folder rag-book-ingests, mounted at
 # /books. Embeddings must match config/websites.yaml and the MCP server (same
 # model and dimension). Each subfolder is one type of book with its own source
-# and collection, product "books-<subfolder>" for the docs-search skill; to add
+# and collection, product "books-<subfolder>" for the book-search skill; to add
 # a book, upload the PDF or EPUB to its subfolder; the pdf2md and epub2md
 # CronJobs convert it to Markdown next to it, and only the Markdown is indexed.
 # For a new type, add a source here.
