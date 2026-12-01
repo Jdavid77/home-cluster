@@ -2,9 +2,12 @@ import os
 import re
 import sys
 
-CONVENTIONS_FILE = ".agents/conventions/app/schema-comments.md"
+_HERE = os.path.dirname(os.path.abspath(__file__))
+CONVENTIONS_FILE = os.path.normpath(os.path.join(_HERE, *['..'] * 5, '.agents', 'conventions', 'app', 'schema-comments.md'))
 _API_VERSION = re.compile(r'^apiVersion:\s*(\S+)', re.MULTILINE)
 _DOC_SEP = re.compile(r'^---[ \t]*$', re.MULTILINE)
+# The whole first line of the document: the comment and a single URL, nothing else
+_SCHEMA_LINE = re.compile(r'^# yaml-language-server: \$schema=\S+\s*$')
 
 
 def _load_native_api_groups():
@@ -38,7 +41,8 @@ def check_schema_comments(root="k8s/"):
                     continue
                 if m.group(1) in native_groups:
                     continue
-                if "# yaml-language-server" in doc:
+                first_line = next((l for l in doc.splitlines() if l.strip()), "")
+                if _SCHEMA_LINE.match(first_line):
                     continue
                 issues.append(filepath)
                 break

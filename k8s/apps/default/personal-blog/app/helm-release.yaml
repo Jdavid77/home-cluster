@@ -18,25 +18,25 @@ spec:
         - name: gh-secret
     controllers:
       *app:
+        containers:
+          app:
+            image:
+              repository: ghcr.io/jdavid77/personal-blog
+              tag: v2026.08.31.01 # {"$imagepolicy": "default:personal-blog:tag"}
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities: {drop: ["ALL"]}
+            resources:
+              requests:
+                cpu: 10m
+              limits:
+                memory: 50M
         pod:
           securityContext:
             runAsUser: 101
             runAsGroup: 101
             runAsNonRoot: true
             fsGroup: 101
-        containers:
-          app:
-            image:
-              repository: ghcr.io/jdavid77/personal-blog
-              tag: v2026.08.31.01 # {"$imagepolicy": "default:personal-blog:tag"}
-            resources:
-              requests:
-                cpu: 10m
-              limits:
-                memory: 50M
-            securityContext:
-              allowPrivilegeEscalation: false
-              capabilities: {drop: ["ALL"]}
     service:
       app:
         controller: *app

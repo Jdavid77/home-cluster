@@ -6,7 +6,8 @@ CANONICAL_VALUES_ORDER = get_order('hr_values')
 CANONICAL_CONTROLLER_ORDER = get_order('hr_controller')
 CANONICAL_CONTAINER_ORDER = get_order('hr_container')
 
-_KEY_RE = re.compile(r'^(\s*)(\w[\w-]*):\s*')
+# Controllers can be keyed by an alias, e.g. `*app:`
+_KEY_RE = re.compile(r'^(\s*)(\*?\w[\w-]*):\s*')
 
 
 def _get_block_keys(lines, parent_line, parent_indent):

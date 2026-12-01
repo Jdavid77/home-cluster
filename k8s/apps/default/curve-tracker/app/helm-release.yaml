@@ -28,12 +28,6 @@ spec:
             envFrom: &secret
               - secretRef:
                   name: curve-tracker-secret
-        pod:
-          securityContext:
-            runAsNonRoot: true
-            runAsUser: 1001
-            runAsGroup: 1001
-            fsGroup: 1001
         containers:
           app:
             image:
@@ -52,6 +46,12 @@ spec:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
               capabilities: {drop: ["ALL"]}
+        pod:
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1001
+            runAsGroup: 1001
+            fsGroup: 1001
     service:
       main:
         controller: *app

@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
+import os
 import sys
 from checks.schema_comments import check_schema_comments
 from checks.ks_order import check_ks_yaml_order
 from checks.hr_order import check_helm_release_order
 
+REPO_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), *[".."] * 4))
+
 if __name__ == "__main__":
+    # The checks walk k8s/ relative to the repo root
+    os.chdir(REPO_ROOT)
     all_passed = True
 
     schema_issues = check_schema_comments()
     if schema_issues:
         all_passed = False
-        print(f"[Check 1] Missing yaml-language-server schema comment — {len(schema_issues)} file(s):")
+        print(f"[Check 1] Missing or misplaced yaml-language-server schema comment — {len(schema_issues)} file(s):")
         for f in schema_issues:
             print(f"  {f}")
 

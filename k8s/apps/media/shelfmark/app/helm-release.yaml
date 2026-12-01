@@ -34,6 +34,32 @@ spec:
             image:
               repository: registry.jnobrega.com/mirror/shelfmark
               tag: v1.7.2 # {"$imagepolicy": "media:shelfmark:tag"}
+            env:
+              CACHE_DIR: /cache
+              # Normally set by the bypassed entrypoint; Chromium crashes with HOME=/
+              HOME: /tmp/shelfmark/home
+              INGEST_DIR: /booklore-ingest
+              LOG_LEVEL: DEBUG
+            probes:
+              liveness: &probes
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    port: &port 8084
+                    path: /api/health
+              readiness: *probes
+            securityContext:
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities:
+                drop: [ALL]
+            resources:
+              requests:
+                cpu: 50m
+                memory: 200Mi
+              limits:
+                memory: 1Gi
             command:
               - gunicorn
             args:
@@ -47,32 +73,6 @@ spec:
               - -b
               - 0.0.0.0:8084
               - shelfmark.main:app
-            env:
-              CACHE_DIR: /cache
-              # Normally set by the bypassed entrypoint; Chromium crashes with HOME=/
-              HOME: /tmp/shelfmark/home
-              INGEST_DIR: /booklore-ingest
-              LOG_LEVEL: DEBUG
-            securityContext:
-              allowPrivilegeEscalation: false
-              readOnlyRootFilesystem: true
-              capabilities:
-                drop: [ALL]
-            probes:
-              liveness: &probes
-                enabled: true
-                custom: true
-                spec:
-                  httpGet:
-                    port: &port 8084
-                    path: /api/health
-              readiness: *probes
-            resources:
-              requests:
-                cpu: 50m
-                memory: 200Mi
-              limits:
-                memory: 1Gi
     service:
       app:
         controller: *app
