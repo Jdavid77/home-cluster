@@ -23,3 +23,5 @@ python3 .claude/skills/lint/scripts/lint.py
 A fix script never moves a block above the anchor its aliases point to. It skips that section instead, lists it, and exits 1, so it has to be fixed by hand.
 
 New check: add a module under `scripts/checks/`, import in `scripts/lint.py`. New fix: add a script under `scripts/fixes/`.
+
+An order check is a `sections(lines)` function in its `checks/` module, listing the mappings to order and their canonical order. The check passes it to `checks/ordering.order_issues`, and the fix to `fixes/reorder.run`, so both read the file the same way.

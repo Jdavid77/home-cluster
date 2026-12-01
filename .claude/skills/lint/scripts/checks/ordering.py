@@ -1,9 +1,9 @@
-import os
 import sys
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-_ORDERING_FILE = os.path.normpath(os.path.join(_HERE, *['..'] * 5, '.agents', 'conventions', 'app', 'ordering.yaml'))
+from blocks import children, out_of_order
+from repo import REPO_ROOT, find_files, read_lines
 
+_ORDERING_FILE = f'{REPO_ROOT}/.agents/conventions/app/ordering.yaml'
 _cache = None
 
 
@@ -37,3 +37,17 @@ def _load():
 
 def get_order(key):
     return _load()[key]
+
+
+def order_issues(filename, sections):
+    """Return (filepath, label, found, expected) for every out-of-order section
+    in the files called filename. sections(lines) lists a file's sections."""
+    issues = []
+    for filepath in find_files(filename):
+        lines = read_lines(filepath)
+        for label, line, indent, canonical in sections(lines):
+            keys = [k for k, _, _ in children(lines, line, indent)]
+            order = out_of_order(keys, canonical)
+            if order:
+                issues.append((filepath, label, *order))
+    return issues

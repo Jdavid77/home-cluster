@@ -2,8 +2,9 @@ import os
 import re
 import sys
 
-_HERE = os.path.dirname(os.path.abspath(__file__))
-CONVENTIONS_FILE = os.path.normpath(os.path.join(_HERE, *['..'] * 5, '.agents', 'conventions', 'app', 'schema-comments.md'))
+from repo import REPO_ROOT
+
+CONVENTIONS_FILE = f'{REPO_ROOT}/.agents/conventions/app/schema-comments.md'
 _API_VERSION = re.compile(r'^apiVersion:\s*(\S+)', re.MULTILINE)
 _DOC_SEP = re.compile(r'^---[ \t]*$', re.MULTILINE)
 # The whole first line of the document: the comment and a single URL, nothing else
