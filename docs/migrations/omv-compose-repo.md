@@ -4,7 +4,7 @@
 
 The NAS runs four Docker Compose stacks: `postgres18`, `vectorchord`, `pihole` and `exit-node`. Their compose files lived in `omv/` in this repo, and Renovate bumped the images there, but nothing deployed those bumps to the NAS. The stacks on the NAS were separate copies managed by hand in the openmediavault-compose plugin.
 
-The stacks now live in their own public repo, [omv-compose](https://github.com/Jdavid77/omv-compose). The plugin's Compose Files shared folder on the NAS is a git checkout of it, so an update is a `git pull` and a sync in the plugin. [Updating the OMV compose stacks](../runbooks/omv-compose-stacks.md) describes how. [#2482](https://github.com/Jdavid77/home-cluster/pull/2482) removed `omv/` from this repo.
+The stacks now live in their own public repo, [omv-compose](https://github.com/Jdavid77/omv-compose). The plugin's Compose Files shared folder on the NAS is a git checkout of it, so an update is a `git pull` and a sync in the plugin. [#2482](https://github.com/Jdavid77/home-cluster/pull/2482) removed `omv/` from this repo.
 
 ## Decisions
 

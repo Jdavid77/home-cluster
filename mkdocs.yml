@@ -38,4 +38,3 @@ nav:
       - OMV compose to its own repo: migrations/omv-compose-repo.md
   - Runbooks:
       - NAS Postgres major upgrade: runbooks/nas-postgres-major-upgrade.md
-      - OMV compose stack update: runbooks/omv-compose-stacks.md
