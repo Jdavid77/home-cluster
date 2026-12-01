@@ -67,12 +67,12 @@ spec:
       default: openAI
       openAI:
         provider: OpenAI
-        # Placeholder: agentgateway's openrouter-claude-haiku backend replaces it with the real model and holds the provider key
+        # Placeholder: agentgateway's openrouter-claude-haiku backend (the /openrouter/claude-haiku route) replaces it with the real model and holds the provider key
         model: default
         apiKeySecretRef: null
         apiKeySecretKey: null
         config:
-          baseUrl: http://llm.automation.svc.cluster.local/v1
+          baseUrl: http://llm.automation.svc.cluster.local/openrouter/claude-haiku
 
     # ---------------------------------------------------------------------------
     # Tools

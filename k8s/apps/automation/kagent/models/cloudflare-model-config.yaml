@@ -11,7 +11,7 @@ spec:
   stream: true
   openAI:
     apiFormat: chatCompletions
-    baseUrl: http://llm.automation.svc.cluster.local/cloudflare/v1
+    baseUrl: http://llm.automation.svc.cluster.local/cloudflare/gpt-oss
   actorJwt:
     audiences:
       - llm-gateway

@@ -1,7 +1,6 @@
 # yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/agentgateway.dev/agentgatewaybackend_v1alpha1.json
-# Reranker for the doc2vec MCP server (RERANKER=openrouter). OpenRouter's rerank API isn't OpenAI-shaped,
-# so requests are forwarded as-is (Detect still extracts model and tokens for telemetry);
-# the model comes from doc2vec's RERANK_MODEL
+# Reranker for the doc2vec MCP server (RERANKER=openrouter). The Rerank route type parses the
+# Cohere-shaped request, so the backend sets the model whatever doc2vec's RERANK_MODEL says
 apiVersion: agentgateway.dev/v1alpha1
 kind: AgentgatewayBackend
 metadata:
@@ -9,13 +8,14 @@ metadata:
 spec:
   ai:
     provider:
-      openai: {}
+      openai:
+        model: cohere/rerank-5-pro
       host: openrouter.ai
       port: 443
   policies:
     ai:
       routes:
-        "*": Detect
+        "*": Rerank
     auth:
       secretRef:
         name: agentgateway-openrouter
@@ -35,7 +35,7 @@ spec:
     - matches:
         - path:
             type: Exact
-            value: /v1/rerank
+            value: /openrouter/rerank-5-pro/rerank
           method: POST
       # Without a path on the backend, the upstream gets the request path as rewritten here
       filters:

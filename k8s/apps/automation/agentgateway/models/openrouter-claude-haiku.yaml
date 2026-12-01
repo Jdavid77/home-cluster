@@ -8,7 +8,6 @@ spec:
   ai:
     provider:
       openai:
-        # Replaces the model clients send (kagent sends "default"); change it here to swap models without touching kagent
         model: anthropic/claude-haiku-5.5
       host: openrouter.ai
       port: 443
@@ -33,7 +32,7 @@ spec:
     - matches:
         - path:
             type: Exact
-            value: /v1/chat/completions
+            value: /openrouter/claude-haiku/chat/completions
       backendRefs:
         - group: agentgateway.dev
           kind: AgentgatewayBackend

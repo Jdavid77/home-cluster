@@ -18,7 +18,6 @@ spec:
       PORT: "3001"
       VECTOR_DB_TYPE: qdrant
       QDRANT_URL: http://qdrant.automation.svc.cluster.local:6333
-      # Queries must be embedded with the crawler's model (config/websites.yaml)
       OPENAI_BASE_URL: http://qwen3-embedding.automation.svc.cluster.local:8080/v1
       OPENAI_MODEL: qwen3-embedding
       # Required by the server, ignored by llama.cpp
@@ -28,8 +27,8 @@ spec:
       ONE_CHUNK_PER_PAGE: "false"
       # Rerank through the llm gateway, which swaps the gateway key (OPENROUTER_API_KEY) for the real OpenRouter key
       RERANKER: openrouter
-      # API base: doc2vec appends /rerank, so requests hit the openrouter-rerank route (POST /v1/rerank)
-      RERANK_BASE_URL: http://llm.automation.svc.cluster.local/v1
+      # API base: doc2vec appends /rerank, so requests hit the openrouter-rerank route (POST /openrouter/rerank-5-pro/rerank)
+      RERANK_BASE_URL: http://llm.automation.svc.cluster.local/openrouter/rerank-5-pro
       # nemotron-3.5-rerank-8b is only on OpenRouter as :free, whose safety screening rejects docs with shell/YAML examples (HTTP 422)
       RERANK_MODEL: cohere/rerank-5-pro
     secretRefs:
