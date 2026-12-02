@@ -13,6 +13,7 @@ resources:
   - mealie/ks.yaml
   - renderercv/ks.yaml
   - personal-blog/ks.yaml
+  - vaultwarden/ks.yaml
   - wallos/ks.yaml
 components:
   - ../../components/alerts/alertmanager
