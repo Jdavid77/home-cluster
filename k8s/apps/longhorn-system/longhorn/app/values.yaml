@@ -33,6 +33,9 @@ defaultSettings:
   concurrentAutomaticEngineUpgradePerNodeLimit: 3
   defaultLonghornStaticStorageClass: longhorn
   nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
+  # The 1-replica VolSync caches sit detached between backups; the default policy treats them as
+  # a node's last replica and its instance-manager PDB blocks tuppr's drain forever
+  nodeDrainPolicy: allow-if-replica-is-stopped
   upgradeChecker: false
   v1DataEngine: true
   v2DataEngine: false
