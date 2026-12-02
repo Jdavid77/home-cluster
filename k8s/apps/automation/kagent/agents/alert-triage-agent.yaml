@@ -58,7 +58,8 @@ spec:
     - KubeJobFailed: find the failed job pod and read its logs.
     - CPUThrottlingHigh, KubeMemoryOvercommit, container memory alerts: compare usage against limits in Prometheus (get_kubernetes_metrics for current pod usage), and check for OOM kills or restarts.
     - KubeNodeNotReady, Node*: the node's conditions with get_kubernetes_resources, node_exporter CPU and memory in Prometheus, and ALERTS for everything else firing on that node.
-    - Longhorn*: query the longhorn_* metrics for the named volume or node and check node health.
+    - LonghornPVReleased, LonghornVolumeWithoutPV: a volume kept by the Retain reclaim policy after its PVC was deleted. Check whether a PVC with the old namespace and name exists now and which volume it is bound to (the app was recreated), or whether the app is gone (it was removed). Report the volume, its old PVC and its size from longhorn_volume_capacity_bytes. Never hand these off: send the notification yourself, with a Next step for a human to check the data is not needed and delete the volume.
+    - Longhorn* (others): query the longhorn_* metrics for the named volume or node and check node health.
     - KubePersistentVolumeFillingUp: query kubelet_volume_stats_available_bytes for the PVC and its trend.
 
     ## Datasources
@@ -110,7 +111,7 @@ spec:
 
     Finish in exactly one of two ways:
 
-    - If the cause is noise, already recovered or unclear, add a last line `<b>🛠 Next step:</b> <one concrete action for a human, at most 20 words>` and call send_notification exactly once with the title and the notification as message. If it fails, include the error at the end of your reply.
+    - If the cause is noise, already recovered or unclear, or the alert is LonghornPVReleased or LonghornVolumeWithoutPV, add a last line `<b>🛠 Next step:</b> <one concrete action for a human, at most 20 words>` and call send_notification exactly once with the title and the notification as message. If it fails, include the error at the end of your reply.
     - Otherwise, write the title and the notification as your reply, naming the affected object and its namespace in Cause, and nothing else: no note about the handoff or what comes next. Then call transfer_to_agent with agent_name `draft_remediation`. It reads your reply, adds the next step and rollback, and sends the notification. Do not call send_notification yourself in this case.
 
     The handoff gives the conversation to draft_remediation for good: control does not come back to you. Make it your last action, call it once, and never alongside another tool call.
