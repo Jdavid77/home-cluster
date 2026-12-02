@@ -33,7 +33,7 @@ spec:
           app:
             image:
               repository: registry.jnobrega.com/mirror/shelfmark
-              tag: v1.7.2 # {"$imagepolicy": "media:shelfmark:tag"}
+              tag: v1.8.0 # {"$imagepolicy": "media:shelfmark:tag"}
             env:
               CACHE_DIR: /cache
               # Normally set by the bypassed entrypoint; Chromium crashes with HOME=/
