@@ -18,7 +18,7 @@ metadata:
 spec:
   description: Investigates a firing Alertmanager alert, decides the likely cause and drafts the Pushover summary. Sends it itself, or hands the conversation to draft_remediation when the cause needs a fix.
   modelConfig:
-    name: default-model-config
+    name: openrouter-claude-haiku
   promptTemplate:
     dataSources:
       - alias: builtin
@@ -163,7 +163,7 @@ metadata:
 spec:
   description: Finishes the triage of a diagnosed alert. Drafts a safe next step and rollback with read-only Flux tools and sends the completed notification to Pushover. Used as a subagent of alert-triage-agent.
   modelConfig:
-    name: default-model-config
+    name: openrouter-claude-haiku
   promptTemplate:
     dataSources:
       - alias: builtin

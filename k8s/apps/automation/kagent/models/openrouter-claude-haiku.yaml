@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/api.kagent.dev/modelconfig_v1alpha3.json
+# Claude Haiku on OpenRouter, via the llm gateway's openrouter-claude-haiku route.
+# The backend sets the model, so the name here is only a label
+apiVersion: api.kagent.dev/v1alpha3
+kind: ModelConfig
+metadata:
+  name: openrouter-claude-haiku
+spec:
+  provider: OpenAI
+  model: claude-haiku
+  stream: true
+  openAI:
+    apiFormat: chatCompletions
+    baseUrl: http://llm.automation.svc.cluster.local/openrouter/claude-haiku
+  actorJwt:
+    audiences:
+      - llm-gateway
+    expirationSeconds: 900
