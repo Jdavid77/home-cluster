@@ -5,7 +5,6 @@ namespace: security
 resources:
   - ./namespace.yaml
   - ./lldap/ks.yaml
-  - ./vaultwarden/ks.yaml
   - ./authentik/ks.yaml
   - ./trivy/ks.yaml
   - ./kyverno/ks.yaml
