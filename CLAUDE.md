@@ -15,7 +15,7 @@ Monorepo for a self-hosted homelab: a Talos Linux Kubernetes cluster managed by 
 
 See `.agents/conventions/` for detailed working conventions:
 
-- `.agents/conventions/app/` — how to add and configure apps in `k8s/apps/`
+- `.agents/conventions/app/` — how to add and configure apps in `k8s/apps/` and `k8s/infrastructure/`
 - `.agents/conventions/ai/` — how to add models for the kagent agents
 - `.agents/conventions/repo/structure.md` — extended notes on each directory
 - `.agents/conventions/docs/style.md` — formatting rules shared by every page in `docs/`

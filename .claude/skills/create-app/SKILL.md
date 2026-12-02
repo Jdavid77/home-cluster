@@ -26,7 +26,7 @@ Ask the user for anything not already provided. Do not guess — stop and ask.
 
 ## Step 2 — Create files
 
-Create all files under `k8s/apps/{namespace}/{app}/`. Follow `.agents/conventions/app/` for every detail: anchors, fixed values, schema comments, dependsOn rules.
+Create all files under `k8s/{tree}/{namespace}/{app}/`, where `{tree}` is the one that holds the namespace (`apps` or `infrastructure`). Follow `.agents/conventions/app/` for every detail: anchors, fixed values, schema comments, dependsOn rules.
 
 **Always create:**
 - `ks.yaml` — Flux Kustomization with `&app` anchor, correct `dependsOn` entries, fixed intervals

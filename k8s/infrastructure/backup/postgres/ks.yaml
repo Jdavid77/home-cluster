@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: postgres-backup
+spec:
+  targetNamespace: backup
+  dependsOn:
+    - name: external-secrets-store
+      namespace: external-secrets
+  path: ./k8s/infrastructure/backup/postgres/cron
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: home-cluster
+    namespace: flux-system
+  healthChecks:
+    - apiVersion: fluxcd.controlplane.io/v1
+      kind: ResourceSet
+      name: postgresbackup
+      namespace: backup
+  wait: true
+  interval: 30m
+  retryInterval: 2m
+  timeout: 15m

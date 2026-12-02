@@ -16,13 +16,13 @@ The Flux entrypoint, with one file per root Kustomization: `repos.yaml`, `infras
 - If it has its own Helm chart → add a new OCIRepository file here following the existing pattern.
 - If it is a generic workload → reference the existing `app-template` OCIRepository (already declared), no new file needed.
 
-### `k8s/apps/`
+### `k8s/apps/` and `k8s/infrastructure/`
 
-Namespaced application deployments. Structure:
+Namespaced deployments, each tree reconciled by its own Flux Kustomization. `infrastructure` holds what exists to run or look after the cluster, `apps` holds everything else. A namespace belongs to one tree only. Structure, the same in both:
 
 ```
-k8s/apps/<namespace>/<app>/ks.yaml       # Flux Kustomization
-k8s/apps/<namespace>/<app>/app/          # kustomization.yaml + manifests
+k8s/<tree>/<namespace>/<app>/ks.yaml       # Flux Kustomization
+k8s/<tree>/<namespace>/<app>/app/          # kustomization.yaml + manifests
 ```
 
 See `.agents/conventions/app/` for detailed conventions on how to write these files.

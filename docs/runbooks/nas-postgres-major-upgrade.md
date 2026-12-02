@@ -168,7 +168,7 @@ Before moving on, check that:
 
 The backup job for the `main` server needs the client of the new major.
 
-1. In `k8s/apps/backup/postgres/cron/resourceset.yaml`, set `version` to the new major for the `main` server, under both backends. The image tag is `pg<< $server.version >>-<date>`, and the date is shared by every server, so set it to a date that exists for both majors.
+1. In `k8s/infrastructure/backup/postgres/cron/resourceset.yaml`, set `version` to the new major for the `main` server, under both backends. The image tag is `pg<< $server.version >>-<date>`, and the date is shared by every server, so set it to a date that exists for both majors.
 
 2. Run one backup by hand:
 

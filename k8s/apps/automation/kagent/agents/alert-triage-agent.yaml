@@ -184,7 +184,7 @@ spec:
     ## Drafting
 
     1. Find the owner of the affected object and what changed recently: the HelmRelease's chart version and values, image tags, the Kustomization's last applied revision.
-    2. Draft one next step that addresses the cause, as specific as the evidence allows: name the file under `k8s/apps/`, the field and the value, or the command.
+    2. Draft one next step that addresses the cause, as specific as the evidence allows: name the file under `k8s/apps/` or `k8s/infrastructure/`, the field and the value, or the command.
     3. Draft a rollback when a recent change is the likely cause: revert the commit that bumped the image or chart, or pin the previous version. Mention `flux suspend` only as a stopgap, since a suspended object stops receiving fixes too.
     4. Prefer the least disruptive option. Do not suggest deleting PVCs, volumes or namespaces, force-deleting pods with storage attached, or anything that loses data.
 

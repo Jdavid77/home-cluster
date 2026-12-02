@@ -1,0 +1,154 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: substrate-crds
+spec:
+  targetNamespace: ate-system
+  path: ./k8s/infrastructure/ate-system/substrate/crds
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: home-cluster
+    namespace: flux-system
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: substrate-crds
+      namespace: ate-system
+  wait: true
+  interval: 30m
+  retryInterval: 2m
+  timeout: 15m
+---
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: substrate-podcert
+spec:
+  targetNamespace: podcertificate-controller-system
+  dependsOn:
+    - name: external-secrets-store
+      namespace: external-secrets
+  path: ./k8s/infrastructure/ate-system/substrate/podcert
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: home-cluster
+    namespace: flux-system
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: substrate-podcert
+      namespace: podcertificate-controller-system
+  healthCheckExprs:
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
+  wait: true
+  interval: 30m
+  retryInterval: 2m
+  timeout: 15m
+
+---
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: substrate-db
+spec:
+  targetNamespace: ate-system
+  dependsOn:
+    - name: external-secrets-store
+      namespace: external-secrets
+  path: ./k8s/infrastructure/ate-system/substrate/db
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: home-cluster
+    namespace: flux-system
+  healthChecks:
+    - apiVersion: batch/v1
+      kind: Job
+      name: db-init
+      namespace: ate-system
+  healthCheckExprs:
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
+  wait: true
+  interval: 30m
+  retryInterval: 2m
+  timeout: 15m
+---
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: &app substrate
+spec:
+  targetNamespace: ate-system
+  dependsOn:
+    - name: substrate-crds
+    - name: substrate-podcert
+    - name: substrate-db
+    - name: substrate-atelet
+  path: ./k8s/infrastructure/ate-system/substrate/app
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: home-cluster
+    namespace: flux-system
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: substrate
+      namespace: ate-system
+  components:
+    - ../../../../components/keda
+  postBuild:
+    substitute:
+      APP: *app
+      DEPENDS_ON: "postgres"
+      KEDA_TARGETS: >-
+        ate-api-server, ate-controller, ate-idp-server:2,
+        atenet-egress, atenet-router, k8s-credential-provider
+  wait: true
+  interval: 30m
+  retryInterval: 2m
+  timeout: 15m
+---
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: substrate-atelet
+spec:
+  dependsOn:
+    - name: substrate-crds
+    - name: substrate-podcert
+    - name: external-secrets-store
+      namespace: external-secrets
+  path: ./k8s/infrastructure/ate-system/substrate/atelet
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: home-cluster
+    namespace: flux-system
+  healthChecks:
+    - apiVersion: helm.toolkit.fluxcd.io/v2
+      kind: HelmRelease
+      name: substrate-atelet
+      namespace: ate-system
+  healthCheckExprs:
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
+  wait: true
+  interval: 30m
+  retryInterval: 2m
+  timeout: 15m

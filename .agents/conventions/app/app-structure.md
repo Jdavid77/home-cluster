@@ -1,11 +1,11 @@
 # App Directory Structure
 
-Every app lives at `k8s/apps/{namespace}/{app}/` and follows a two-level layout.
+Every app lives at `k8s/{tree}/{namespace}/{app}/`, where `{tree}` is `apps` or `infrastructure` (see `../repo/structure.md`), and follows a two-level layout.
 
 ## Layout
 
 ```
-k8s/apps/{namespace}/{app}/
+k8s/{tree}/{namespace}/{app}/
 ├── ks.yaml          # Flux Kustomization — see kustomization.md
 └── app/
     ├── kustomization.yaml   # lists all files in this directory

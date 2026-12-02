@@ -1,6 +1,6 @@
 # Kustomization (ks.yaml) Conventions
 
-Every app has a `ks.yaml` at `k8s/apps/{namespace}/{app}/ks.yaml`. This file defines the Flux Kustomization that reconciles the app.
+Every app has a `ks.yaml` at `k8s/{tree}/{namespace}/{app}/ks.yaml`, where `{tree}` is `apps` or `infrastructure`. This file defines the Flux Kustomization that reconciles the app.
 
 ## Property order
 
