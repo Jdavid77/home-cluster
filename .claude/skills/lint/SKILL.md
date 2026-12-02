@@ -1,6 +1,6 @@
 ---
 name: lint
-description: Lint the home-cluster GitOps repository. Checks that CRD YAML files start with a yaml-language-server schema comment, and the property order of ks.yaml files and app-template helm-release.yaml values. Use when the user types /lint or asks to lint the repo.
+description: Lint the home-cluster GitOps repository. Checks that CRD YAML files start with a yaml-language-server schema comment, the property order of ks.yaml files and app-template helm-release.yaml values, and that every chat model route is covered by llm-agent-auth. Use when the user types /lint or asks to lint the repo.
 ---
 
 # Lint
@@ -19,6 +19,7 @@ python3 .claude/skills/lint/scripts/lint.py
 | 1 | Schema comments on CRD YAML files | `schema-comments.md` | — |
 | 2 | `ks.yaml` spec property order | `ordering.yaml` → `ks_spec` | `fixes/ks_order.py` |
 | 3 | `helm-release.yaml` values order (app-template only) | `ordering.yaml` → `hr_values/hr_controller/hr_container` | `fixes/hr_order.py` |
+| 4 | Chat `HTTPRoute`s covered by `llm-agent-auth` | `../ai/models.md` | — |
 
 A fix script never moves a block above the anchor its aliases point to. It skips that section instead, lists it, and exits 1, so it has to be fixed by hand.
 

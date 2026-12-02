@@ -4,6 +4,7 @@ import sys
 
 from checks.hr_order import check_helm_release_order
 from checks.ks_order import check_ks_yaml_order
+from checks.llm_agent_auth import check_llm_agent_auth
 from checks.schema_comments import check_schema_comments
 from repo import REPO_ROOT
 
@@ -37,6 +38,13 @@ if __name__ == "__main__":
     if hr_issues:
         all_passed = False
         print_order_issues("[Check 3] helm-release.yaml values order", hr_issues)
+
+    auth_issues = check_llm_agent_auth()
+    if auth_issues:
+        all_passed = False
+        print(f"[Check 4] Chat HTTPRoute missing from the llm-agent-auth targetRefs — {len(auth_issues)} route(s):")
+        for filepath, route in auth_issues:
+            print(f"  {filepath} [{route}]")
 
     if all_passed:
         print("All checks passed.")
