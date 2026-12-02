@@ -80,3 +80,28 @@ spec:
           labels:
             issue: Longhorn node {{$labels.node}} experiences high CPU pressure.
             severity: warning
+        # Leftovers of the Retain reclaim policy: the PVC is gone but the volume and its data stay
+        - alert: LonghornPVReleased
+          annotations:
+            description: PV {{$labels.persistentvolume}} of the deleted PVC {{$labels.claim_namespace}}/{{$labels.name}} has been Released for more than 24 hours.
+            summary: A Longhorn PV is Released and still holds its volume.
+          expr: |-
+            (kube_persistentvolume_status_phase{phase="Released"} == 1)
+              * on (persistentvolume) group_left (storageclass) kube_persistentvolume_info{storageclass=~"longhorn.*"}
+              * on (persistentvolume) group_left (claim_namespace, name) kube_persistentvolume_claim_ref
+          for: 24h
+          labels:
+            issue: PV {{$labels.persistentvolume}} of {{$labels.claim_namespace}}/{{$labels.name}} is Released.
+            severity: warning
+        - alert: LonghornVolumeWithoutPV
+          annotations:
+            description: Longhorn volume {{$labels.volume}} of {{$labels.pvc_namespace}}/{{$labels.pvc}} has had no PV for more than 24 hours.
+            summary: A Longhorn volume has no PV.
+          expr: |-
+            max by (volume, pvc_namespace, pvc) (longhorn_volume_state == 1)
+              unless on (volume)
+              label_replace(kube_persistentvolume_info, "volume", "$1", "persistentvolume", "(.*)")
+          for: 24h
+          labels:
+            issue: Longhorn volume {{$labels.volume}} has no PV.
+            severity: warning
