@@ -5,7 +5,7 @@ metadata:
   name: tuppr
 spec:
   targetNamespace: system-upgrade
-  path: ./k8s/apps/system-upgrade/tuppr/app
+  path: ./k8s/infrastructure/system-upgrade/tuppr/app
   prune: true
   sourceRef:
     kind: GitRepository
@@ -29,7 +29,7 @@ spec:
 #   targetNamespace: system-upgrade
 #   dependsOn:
 #     - name: tuppr
-#   path: ./k8s/apps/system-upgrade/tuppr/upgrade
+#   path: ./k8s/infrastructure/system-upgrade/tuppr/upgrade
 #   prune: true
 #   sourceRef:
 #     kind: GitRepository

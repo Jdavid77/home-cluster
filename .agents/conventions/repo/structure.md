@@ -10,7 +10,7 @@ The main operational area. All cluster workloads live here and are reconciled by
 
 ### `k8s/flux/`
 
-The Flux entrypoint. `cluster.yaml` defines the two root Kustomizations (`repos` and `apps`). Changes here affect the entire cluster.
+The Flux entrypoint, with one file per root Kustomization: `repos.yaml`, `infrastructure.yaml` and `apps.yaml`. Changes here affect the entire cluster.
 
 `k8s/flux/repos/oci/` declares all `OCIRepository` sources (one file per Helm chart). When adding a new app:
 - If it has its own Helm chart → add a new OCIRepository file here following the existing pattern.
