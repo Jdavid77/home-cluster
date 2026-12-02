@@ -6,9 +6,5 @@ metadata:
   namespace: system-upgrade
 spec:
   kubernetes:
-    version: v1.37.2
-  healthChecks:
-    - apiVersion: volsync.backube/v1alpha1
-      kind: ReplicationSource
-      expr: |-
-        status.conditions.filter(c, c.type == "Synchronizing").all(c, c.status == "False")
+    # renovate: datasource=docker depName=ghcr.io/siderolabs/kubelet
+    version: v1.37.3

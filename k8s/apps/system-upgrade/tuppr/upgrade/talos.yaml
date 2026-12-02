@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/source.toolkit.fluxcd.io/ocirepository_v1.json
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/tuppr.home-operations.com/talosupgrade_v1alpha1.json
 apiVersion: tuppr.home-operations.com/v1alpha1
 kind: TalosUpgrade
 metadata:
@@ -6,12 +6,15 @@ metadata:
   namespace: system-upgrade
 spec:
   talos:
-    version: v1.14.0
+    # renovate: datasource=docker depName=ghcr.io/siderolabs/installer-base
+    version: v1.14.7
   policy:
     rebootMode: powercycle
     waitForVolumeDetach: true
   healthChecks:
-    - apiVersion: volsync.backube/v1alpha1
-      kind: ReplicationSource
+    - apiVersion: longhorn.io/v1beta2
+      kind: Volume
+      namespace: longhorn-system
+      description: Attached Longhorn volumes are healthy
       expr: |-
-        status.conditions.filter(c, c.type == "Synchronizing").all(c, c.status == "False")
+        status.state == "detached" || status.robustness == "healthy"
