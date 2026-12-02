@@ -23,7 +23,7 @@ spec:
     - name: repos
   interval: 10m
   path: ./k8s/apps
-  prune: true
+  prune: false
   sourceRef:
     kind: GitRepository
     name: home-cluster
