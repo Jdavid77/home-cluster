@@ -11,6 +11,11 @@ spec:
       url: oci://ghcr.io/home-operations/charts/konflate
       ref:
         tag: 0.7.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/home-operations/konflate/.*$"
   interval: 1h
   values:
     config:

@@ -15,6 +15,11 @@ spec:
       url: oci://ghcr.io/external-secrets/charts/external-secrets
       ref:
         tag: 2.15.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/external-secrets/external-secrets/.*$"
   values:
     grafanaDashboard:
       enabled: true

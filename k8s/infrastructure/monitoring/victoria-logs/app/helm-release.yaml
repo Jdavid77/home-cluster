@@ -15,6 +15,11 @@ spec:
       url: oci://ghcr.io/victoriametrics/helm-charts/victoria-logs-single
       ref:
         tag: 0.13.14
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/VictoriaMetrics/helm-charts/.*$"
   values:
     server:
       fullnameOverride: victoria-logs
