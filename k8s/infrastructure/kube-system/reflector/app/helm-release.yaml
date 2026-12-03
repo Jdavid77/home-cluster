@@ -8,9 +8,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: reflector
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/emberstack/helm-charts/reflector
+      ref:
+        tag: 10.0.81
   values:
     configuration:
       logging:
