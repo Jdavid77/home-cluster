@@ -21,9 +21,6 @@ kube-state-metrics:
           - image.toolkit.fluxcd.io
         resources:
           - gitrepositories
-          - buckets
-          - helmrepositories
-          - helmcharts
           - ocirepositories
           - kustomizations
           - helmreleases
@@ -429,65 +426,6 @@ kube-state-metrics:
                   suspended: [spec, suspend]
                   revision: [status, artifact, revision]
                   url: [spec, url]
-          - groupVersionKind:
-              group: source.toolkit.fluxcd.io
-              version: v1
-              kind: Bucket
-            metricNamePrefix: gotk
-            metrics:
-              - name: "resource_info"
-                help: "The current state of a Flux Bucket resource."
-                each:
-                  type: Info
-                  info:
-                    labelsFromPath:
-                      name: [metadata, name]
-                labelsFromPath:
-                  exported_namespace: [metadata, namespace]
-                  ready: [status, conditions, "[type=Ready]", status]
-                  suspended: [spec, suspend]
-                  revision: [status, artifact, revision]
-                  endpoint: [spec, endpoint]
-                  bucket_name: [spec, bucketName]
-          - groupVersionKind:
-              group: source.toolkit.fluxcd.io
-              version: v1
-              kind: HelmRepository
-            metricNamePrefix: gotk
-            metrics:
-              - name: "resource_info"
-                help: "The current state of a Flux HelmRepository resource."
-                each:
-                  type: Info
-                  info:
-                    labelsFromPath:
-                      name: [metadata, name]
-                labelsFromPath:
-                  exported_namespace: [metadata, namespace]
-                  ready: [status, conditions, "[type=Ready]", status]
-                  suspended: [spec, suspend]
-                  revision: [status, artifact, revision]
-                  url: [spec, url]
-          - groupVersionKind:
-              group: source.toolkit.fluxcd.io
-              version: v1
-              kind: HelmChart
-            metricNamePrefix: gotk
-            metrics:
-              - name: "resource_info"
-                help: "The current state of a Flux HelmChart resource."
-                each:
-                  type: Info
-                  info:
-                    labelsFromPath:
-                      name: [metadata, name]
-                labelsFromPath:
-                  exported_namespace: [metadata, namespace]
-                  ready: [status, conditions, "[type=Ready]", status]
-                  suspended: [spec, suspend]
-                  revision: [status, artifact, revision]
-                  chart_name: [spec, chart]
-                  chart_version: [spec, version]
           - groupVersionKind:
               group: source.toolkit.fluxcd.io
               version: v1
