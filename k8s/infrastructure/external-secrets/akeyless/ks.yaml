@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/external-secrets/akeyless/store
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: akeyless
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ClusterSecretStore

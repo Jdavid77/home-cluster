@@ -8,9 +8,8 @@ spec:
   path: ./k8s/infrastructure/kube-system/gpu-plugin/intel-device-plugin/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: gpu-plugin
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -33,9 +32,8 @@ spec:
   path: ./k8s/infrastructure/kube-system/gpu-plugin/intel-device-plugin/gpu
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: gpu-plugin
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

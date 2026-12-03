@@ -8,9 +8,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/prometheus-operator-crds/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: prometheus-operator-crds
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

@@ -8,9 +8,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/opentelemetry/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: opentelemetry
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -31,9 +30,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/opentelemetry/collector
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: opentelemetry
   wait: true
   interval: 30m
   retryInterval: 2m

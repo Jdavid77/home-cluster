@@ -8,9 +8,8 @@ spec:
   path: ./k8s/infrastructure/system-upgrade/tuppr/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: tuppr
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -32,8 +31,7 @@ spec:
 #   path: ./k8s/infrastructure/system-upgrade/tuppr/upgrade
 #   prune: true
 #   sourceRef:
-#     kind: GitRepository
-#     name: home-cluster
-#     namespace: flux-system
+#     kind: ExternalArtifact
+#     name: tuppr
 #   wait: false
 #   interval: 20m

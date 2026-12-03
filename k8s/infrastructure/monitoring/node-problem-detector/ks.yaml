@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/node-problem-detector/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: node-problem-detector
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

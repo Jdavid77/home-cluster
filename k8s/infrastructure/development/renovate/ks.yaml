@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/development/renovate/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: renovate
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -36,9 +35,8 @@ spec:
   path: ./k8s/infrastructure/development/renovate/jobs
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: renovate
   wait: true
   interval: 30m
   retryInterval: 2m

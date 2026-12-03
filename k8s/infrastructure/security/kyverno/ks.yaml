@@ -8,9 +8,8 @@ spec:
   path: ./k8s/infrastructure/security/kyverno/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kyverno
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -33,9 +32,8 @@ spec:
   path: ./k8s/infrastructure/security/kyverno/policies
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kyverno
   wait: true
   interval: 30m
   retryInterval: 2m

@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/cert-manager/cert-manager/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cert-manager
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -38,9 +37,8 @@ spec:
   path: ./k8s/infrastructure/cert-manager/cert-manager/issuers
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cert-manager
   healthCheckExprs:
     - apiVersion: cert-manager.io/v1
       kind: ClusterIssuer
@@ -69,9 +67,8 @@ spec:
   path: ./k8s/infrastructure/cert-manager/cert-manager/x509-exporter
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: cert-manager
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

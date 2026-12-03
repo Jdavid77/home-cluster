@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/grafana-operator/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: grafana-operator
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -42,9 +41,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/grafana-operator/dashboards
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: grafana-operator
   wait: true
   interval: 30m
   retryInterval: 2m
@@ -64,9 +62,8 @@ spec:
   path: ./k8s/infrastructure/monitoring/grafana-operator/instance
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: grafana-operator
   wait: true
   interval: 30m
   retryInterval: 2m

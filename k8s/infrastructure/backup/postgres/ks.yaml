@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/backup/postgres/cron
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: postgres
   healthChecks:
     - apiVersion: fluxcd.controlplane.io/v1
       kind: ResourceSet

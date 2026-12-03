@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/storage/omv/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: omv
   wait: true
   interval: 30m
   retryInterval: 2m

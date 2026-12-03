@@ -8,9 +8,8 @@ spec:
   path: ./k8s/infrastructure/network/envoy-gateway/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: envoy-gateway
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -40,9 +39,8 @@ spec:
   path: ./k8s/infrastructure/network/envoy-gateway/gateways
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: envoy-gateway
   healthCheckExprs:
     - apiVersion: gateway.networking.k8s.io/v1
       kind: Gateway
@@ -69,9 +67,8 @@ spec:
   path: ./k8s/infrastructure/network/envoy-gateway/certificates
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: envoy-gateway
   healthCheckExprs:
     - apiVersion: cert-manager.io/v1
       kind: Certificate

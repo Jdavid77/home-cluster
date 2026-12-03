@@ -41,7 +41,7 @@ timeout: 15m
 
 ## `sourceRef`
 
-In `k8s/apps`, it is the ExternalArtifact named after the app's folder, not after the Kustomization. Every Kustomization in one `ks.yaml` uses the same artifact, and there is no `namespace`:
+It is the ExternalArtifact named after the app's folder, not after the Kustomization. Every Kustomization in one `ks.yaml` uses the same artifact, and there is no `namespace`:
 
 ```yaml
 sourceRef:
@@ -50,15 +50,6 @@ sourceRef:
 ```
 
 `k8s/flux/generators.yaml` generates one artifact per app folder, in the namespace of its parent folder. An artifact holds only that folder and `k8s/components`, so a Kustomization can't use files from another app.
-
-In `k8s/infrastructure`, it is still the whole repo:
-
-```yaml
-sourceRef:
-  kind: GitRepository
-  name: home-cluster
-  namespace: flux-system
-```
 
 `dependsOn` waits for the dependency to apply the same revision only when both use the same source. Between different sources it only waits for the dependency to be Ready.
 

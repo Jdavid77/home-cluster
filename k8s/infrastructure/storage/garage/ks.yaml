@@ -17,9 +17,8 @@ spec:
   path: ./k8s/infrastructure/storage/garage/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: garage
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -55,9 +54,8 @@ spec:
   path: ./k8s/infrastructure/storage/garage/ui
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: garage
   wait: true
   interval: 30m
   retryInterval: 2m

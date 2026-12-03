@@ -11,9 +11,8 @@ spec:
   path: ./k8s/infrastructure/flux-system/addons/monitoring
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: addons
   wait: true
   interval: 30m
   retryInterval: 2m
@@ -32,9 +31,8 @@ spec:
   path: ./k8s/infrastructure/flux-system/addons/webhook
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: addons
   wait: true
   interval: 30m
   retryInterval: 2m
