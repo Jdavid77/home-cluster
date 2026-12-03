@@ -1,6 +1,6 @@
 ---
 name: docs-search
-description: Answer questions from the product docs indexed by doc2vec: agentgateway, kagent and llmkube. Use whenever the user asks how to configure, use or troubleshoot one of those products, or asks to search their docs.
+description: "Answer questions from the product docs indexed by doc2vec: agentgateway, kagent and llmkube. Use whenever the user asks how to configure, use or troubleshoot one of those products, or asks to search their docs."
 ---
 
 # Docs search (doc2vec)
