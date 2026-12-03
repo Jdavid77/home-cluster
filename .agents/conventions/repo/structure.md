@@ -12,6 +12,8 @@ The main operational area. All cluster workloads live here and are reconciled by
 
 The Flux entrypoint, with one file per root Kustomization: `repos.yaml`, `infrastructure.yaml` and `apps.yaml`. Changes here affect the entire cluster.
 
+`generators.yaml` holds the ArtifactGenerators, one per tree. They make an ExternalArtifact for each app folder, which the app's `ks.yaml` uses as its source.
+
 `k8s/flux/repos/oci/` declares all `OCIRepository` sources (one file per Helm chart). When adding a new app:
 - If it has its own Helm chart → add a new OCIRepository file here following the existing pattern.
 - If it is a generic workload → reference the existing `app-template` OCIRepository (already declared), no new file needed.
@@ -40,7 +42,7 @@ Shared reusable Kustomize components included via `components:` in `ks.yaml`. Av
 | `components/flux/` | Flux-related components |
 | `components/grafana/` | Grafana dashboards/datasources |
 | `components/middlewares/` | Envoy middleware configs |
-| `components/storage/` | Storage classes |
+| `components/storage/` | Per-app Dragonfly instance, with snapshots to Garage |
 
 Do not add app-specific logic to components. Components must remain generic and parameterised via `postBuild.substitute`.
 
@@ -48,10 +50,10 @@ Do not add app-specific logic to components. Components must remain generic and 
 
 ## `talos/` — Node Configuration
 
-Talos Linux machine configuration managed with `talhelper`.
+Talos Linux machine configuration managed with `topf`.
 
-- **Edit**: `talconfig.yaml` (cluster/node declarations) and `patches/` (Talos config patches).
-- **Never edit**: `clusterconfig/` — this is generated output from `talhelper genconfig`. Changes there will be overwritten.
+- **Edit**: `topf.yaml` (cluster/node declarations), the patches in `all/`, `control-plane/`, `worker/` and `node/`, and `schematics/` (Talos image schematics).
+- **Never edit**: `output/` — this is generated and git-ignored.
 
 ---
 

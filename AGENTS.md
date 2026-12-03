@@ -8,7 +8,7 @@ Monorepo for a self-hosted homelab: a Talos Linux Kubernetes cluster managed by 
 |---|---|
 | `k8s/` | All cluster workloads — Flux Kustomizations, HelmReleases, components |
 | `talos/` | Node configuration via `topf` (`topf.yaml` + patch tree under `all/`, `control-plane/`, `worker/`, `node/`) |
-| `terraform/` | External service infrastructure (Akeyless, Authentik, Garage) |
+| `terraform/` | External service infrastructure (Akeyless, Authentik, Cloudflare, Garage) |
 | `bootstrap/` | One-time cluster init — do not modify during normal operations |
 
 ## Conventions

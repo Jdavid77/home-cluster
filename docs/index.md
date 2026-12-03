@@ -5,13 +5,13 @@ This repository holds the configuration for my home Kubernetes cluster: a 7-node
 - **[topf](https://github.com/postfinance/topf)** generates and applies the Talos machine configs.
 - **[Flux](https://fluxcd.io/)** reconciles the cluster state from this repository.
 - **[Renovate](https://docs.renovatebot.com/)** opens pull requests for dependency updates.
-- **[Terraform](https://www.terraform.io/)** manages the services outside the cluster (Akeyless, Authentik, Garage), planned and applied through Atlantis.
+- **[Terraform](https://www.terraform.io/)** manages the services outside the cluster (Akeyless, Authentik, Cloudflare, Garage), planned and applied through Atlantis.
 
 ## Repository layout
 
 | Directory | Purpose |
 |---|---|
-| `k8s/` | Everything Flux reconciles: apps, shared Kustomize components and the Flux entrypoint |
+| `k8s/` | Everything Flux reconciles: apps, infrastructure, shared Kustomize components and the Flux entrypoint |
 | `talos/` | Node configuration (`topf.yaml` plus patches for all nodes, control plane, workers and single nodes) |
 | `terraform/` | External services, one workspace per service |
 | `bootstrap/` | One-time cluster bootstrap (CRDs, Flux Operator and encrypted bootstrap secrets) |

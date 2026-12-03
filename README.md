@@ -27,10 +27,10 @@
 
 This repository contains the configuration for my home Kubernetes cluster — a 7-node bare-metal setup running on [Talos OS](https://www.talos.dev/), managed entirely through GitOps.
 
-- **[topf](https://github.com/postfinance/topf)** generates and maintains Talos machine configs (see [migration notes](/.claude/skills/migrate-talhelper-to-topf/SKILL.md))
+- **[topf](https://github.com/postfinance/topf)** generates and maintains Talos machine configs
 - **[Flux](https://fluxcd.io/)** continuously reconciles the cluster state from this repository
 - **[Renovate](https://docs.renovatebot.com/)** automates dependency updates via pull requests
-- **[Terraform](https://www.terraform.io/)** provisions external dependencies (Akeyless, Authentik, Garage)
+- **[Terraform](https://www.terraform.io/)** provisions external dependencies (Akeyless, Authentik, Cloudflare, Garage)
 
 ---
 
@@ -44,10 +44,12 @@ This repository contains the configuration for my home Kubernetes cluster — a 
 ├── 📁 secrets          # encrypted secrets applied once at cluster bootstrap
 ├── crds.helmfile.yaml  # pre-installs CRDs before operators
 └── helmfile.yaml       # installs core cluster components
+📁 docs                # runbooks and migration records
 📁 k8s
-├── 📁 apps             # applications and infrastructure workloads
+├── 📁 apps             # applications
 ├── 📁 components       # reusable kustomize components (volsync, keda, alerts...)
-└── 📁 flux             # root flux kustomizations and source repositories
+├── 📁 flux             # root flux kustomizations, artifact generators and source repositories
+└── 📁 infrastructure   # workloads that run or look after the cluster
 📁 talos
 ├── 📁 all              # patches applied to every node
 ├── 📁 control-plane    # patches applied to control plane nodes
@@ -57,8 +59,9 @@ This repository contains the configuration for my home Kubernetes cluster — a 
 ├── topf.yaml
 └── secrets.yaml
 📁 terraform
-├── 📁 authentik
 ├── 📁 akeyless
+├── 📁 authentik
+├── 📁 cloudflare
 └── 📁 garage
 
 ```
@@ -157,7 +160,7 @@ These tools complement the Kubernetes infrastructure by providing essential func
             <tr>
                 <td><img width="32" src="https://icon.icepanel.io/Technology/svg/HashiCorp-Terraform.svg" alt="Terraform logo" /></td>
                 <td><a href="https://www.terraform.io/">Terraform</a></td>
-                <td>IAC tool for automating the provisioning and management of outside dependencies (Akeyless, Authentik, Garage).</td>
+                <td>IAC tool for automating the provisioning and management of outside dependencies (Akeyless, Authentik, Cloudflare, Garage).</td>
             </tr>
     </table>
 
