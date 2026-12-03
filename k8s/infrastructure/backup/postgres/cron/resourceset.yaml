@@ -117,6 +117,7 @@ spec:
               failedJobsHistory: 1
               backoffLimit: 3
               parallelism: 0
+              ttlSecondsAfterFinished: 3600
             containers:
               app:
                 image:
