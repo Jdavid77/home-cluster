@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/source.extensions.fluxcd.io/artifactgenerator_v1beta1.json
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: apps
+  namespace: flux-system
+spec:
+  sources:
+    - alias: repo
+      kind: GitRepository
+      name: home-cluster
+  pathPattern: "@repo/k8s/apps/{namespace}/{app}"
+  artifacts:
+    - name: "{app}"
+      namespace: "{namespace}"
+      originRevision: "@repo"
+      copy:
+        - from: "@repo/k8s/apps/{namespace}/{app}/**"
+          to: "@artifact/k8s/apps/{namespace}/{app}/"
+        - from: "@repo/k8s/components/**"
+          to: "@artifact/k8s/components/"
+---
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/source.extensions.fluxcd.io/artifactgenerator_v1beta1.json
+apiVersion: source.extensions.fluxcd.io/v1beta1
+kind: ArtifactGenerator
+metadata:
+  name: infrastructure
+  namespace: flux-system
+spec:
+  sources:
+    - alias: repo
+      kind: GitRepository
+      name: home-cluster
+  pathPattern: "@repo/k8s/infrastructure/{namespace}/{app}"
+  artifacts:
+    - name: "{app}"
+      namespace: "{namespace}"
+      originRevision: "@repo"
+      copy:
+        - from: "@repo/k8s/infrastructure/{namespace}/{app}/**"
+          to: "@artifact/k8s/infrastructure/{namespace}/{app}/"
+        - from: "@repo/k8s/components/**"
+          to: "@artifact/k8s/components/"
