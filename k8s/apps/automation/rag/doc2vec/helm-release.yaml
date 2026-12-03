@@ -54,14 +54,13 @@ spec:
         containers:
           app:
             image:
-              repository: docker.io/library/node
-              tag: 26.13.1-slim@sha256:abe7e5a82b61a8ef67b315b85497c9e65173387ccf2f4a029248184b8e020be5
+              repository: ghcr.io/jdavid77/doc2vec/controller
+              tag: 2.18.1-rerank.1@sha256:15a043041690d76a6e43aa5c204a04e93300ec79535f6959996db6a712d4585d
             # Read-only UI: configs come from git (the ConfigMap directory).
             # Each scheduled or manual run is a child `doc2vec run` process.
             command:
-              - npx
-              - --yes
-              - doc2vec@2.17.5
+              - node
+              - /app/dist/doc2vec.js
               - controller
               - /config
             workingDir: /tmp
@@ -72,10 +71,6 @@ spec:
               HOME: /tmp
               # Broken-link report (404.yaml); defaults to the read-only config dir
               DOC2VEC_REPORT_DIR: /tmp
-              npm_config_cache: /tmp/.npm
-              npm_config_update_notifier: "false"
-              # The browser runs in the sidecar
-              PUPPETEER_SKIP_DOWNLOAD: "true"
             envFrom: *envFrom
             probes:
               liveness: &probes
@@ -90,7 +85,6 @@ spec:
                   timeoutSeconds: 1
                   failureThreshold: 3
               readiness: *probes
-              # npx installs the package on every start (~1 min)
               startup:
                 enabled: true
                 custom: true
