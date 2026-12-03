@@ -55,3 +55,17 @@ sources:
         qdrant_port: 6333
         collection_name: kagent_latest
         keyword_index: true
+  - type: website
+    product_name: talos
+    version: latest
+    # Keep on the same minor as talosVersion in talos/topf.yaml
+    url: https://docs.siderolabs.com/talos/v1.14/
+    sitemap_url: https://docs.siderolabs.com/sitemap.xml
+    max_size: 3145728
+    database_config:
+      type: qdrant
+      params:
+        qdrant_url: http://qdrant.automation.svc.cluster.local
+        qdrant_port: 6333
+        collection_name: talos_latest
+        keyword_index: true

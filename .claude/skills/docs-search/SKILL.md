@@ -1,6 +1,6 @@
 ---
 name: docs-search
-description: "Answer questions from the product docs indexed by doc2vec: agentgateway, kagent and llmkube. Use whenever the user asks how to configure, use or troubleshoot one of those products, or asks to search their docs."
+description: "Answer questions from the product docs indexed by doc2vec: agentgateway, kagent, llmkube and Talos. Use whenever the user asks how to configure, use or troubleshoot one of those products, or asks to search their docs."
 ---
 
 # Docs search (doc2vec)
@@ -16,6 +16,7 @@ productName + version select the collection. version is always `latest`.
 | `agentgateway` | agentgateway docs (Kubernetes) |
 | `kagent` | kagent docs |
 | `llmkube` | llmkube docs |
+| `talos` | Talos Linux docs (v1.14) |
 
 Pick the product the question is about; if it could be several, search each. Collections are named after the product, lowercase. When a product is added to doc2vec, add it to this table and to the description.
 
