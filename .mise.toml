@@ -5,7 +5,6 @@ age = "latest"
 terraform = "latest"
 "aqua:kubectl" = "1.37.3"
 "aqua:siderolabs/talos" = {version = "latest", exe = "talosctl"}
-"aqua:budimanjojo/talhelper" = "latest"
 "aqua:kustomize" = "latest"
 "aqua:fluxcd/flux2" = "2.10.1"
 "aqua:go-task/task" = "latest"
