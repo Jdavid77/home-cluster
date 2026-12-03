@@ -14,7 +14,7 @@ spec:
   values:
     defaultPodOptions:
       imagePullSecrets:
-        - name: zot-registry-secret
+        - name: zot-grimmory-pull
     controllers:
       *app:
         containers:

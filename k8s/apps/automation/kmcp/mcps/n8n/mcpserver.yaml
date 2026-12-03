@@ -14,7 +14,7 @@ spec:
     labels:
       agentgateway.dev/mcp: "true"
     imagePullSecrets:
-      - name: zot-registry-secret
+      - name: zot-n8n-mcp-pull
     env:
       MCP_MODE: http
       PORT: "3000"

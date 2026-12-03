@@ -14,7 +14,7 @@ spec:
   values:
     defaultPodOptions:
       imagePullSecrets:
-        - name: zot-registry-secret
+        - name: zot-shelfmark-pull
       automountServiceAccountToken: false
       enableServiceLinks: false
       securityContext:

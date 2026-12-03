@@ -15,7 +15,7 @@ spec:
   values:
     defaultPodOptions:
       imagePullSecrets:
-        - name: zot-registry-secret
+        - name: zot-rendercv-pull
       automountServiceAccountToken: false
     controllers:
       *app :

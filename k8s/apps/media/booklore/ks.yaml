@@ -28,9 +28,11 @@ spec:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
     - ../../../../components/keda
+    - ../../../../components/images/zot
   postBuild:
     substitute:
       APP: *app
+      ZOT_IMAGE: grimmory
       DEPENDS_ON: "nfs"
       VOLSYNC_PGID: &uid "100"
       VOLSYNC_PUID: "1002"

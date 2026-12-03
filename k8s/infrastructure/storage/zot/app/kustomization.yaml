@@ -6,7 +6,6 @@ resources:
   - ./rbac.yaml
   - ./secret.yaml
   - ./service.yaml
-  - ./token-rotator.yaml
 configMapGenerator:
   - name: zot-config
     files:

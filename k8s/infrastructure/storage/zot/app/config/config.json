@@ -46,28 +46,36 @@
           {
             "issuer": "https://192.168.1.110:6443",
             "audiences": ["zot"],
-            "certificateAuthorityFile": "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt"
+            "certificateAuthorityFile": "/var/run/secrets/kubernetes.io/serviceaccount/ca.crt",
+            "claimMapping": {
+              "username": "claims.sub"
+            }
           }
         ]
       }
     },
     "accessControl": {
       "repositories": {
-        "**": {
+        "mirror/**": {
           "policies": [
             {
               "users": [
-                "https://192.168.1.110:6443/system:serviceaccount:storage:zot-pull",
-                "https://192.168.1.110:6443/system:serviceaccount:automation:n8n-mcp-image-scan",
-                "https://192.168.1.110:6443/system:serviceaccount:default:rendercv-image-scan",
-                "https://192.168.1.110:6443/system:serviceaccount:media:grimmory-image-scan",
-                "https://192.168.1.110:6443/system:serviceaccount:media:shelfmark-image-scan"
+                "system:serviceaccount:media:zot-grimmory",
+                "system:serviceaccount:media:zot-shelfmark",
+                "system:serviceaccount:default:zot-rendercv",
+                "system:serviceaccount:automation:zot-n8n-mcp"
               ],
-              "actions": ["read"]
+              "actions": ["read"],
+              "conditions": [
+                {
+                  "expression": "req.user.username.endsWith(':zot-' + req.repository.replace('mirror/', ''))",
+                  "message": "this identity can only read its own image"
+                }
+              ]
             },
             {
-              "users": ["https://192.168.1.110:6443/system:serviceaccount:storage:flux-mirror"],
-              "actions": ["read", "create", "update", "delete"]
+              "users": ["system:serviceaccount:storage:flux-mirror"],
+              "actions": ["read", "create", "update"]
             }
           ]
         }

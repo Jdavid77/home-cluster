@@ -61,6 +61,11 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: kmcp
+  components:
+    - ../../../../components/images/zot
+  postBuild:
+    substitute:
+      ZOT_IMAGE: n8n-mcp
   wait: true
   interval: 30m
   retryInterval: 2m
