@@ -8,10 +8,18 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: external-dns
-    namespace: flux-system
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/home-operations/charts-mirror/external-dns
+      ref:
+        tag: 1.24.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/home-operations/.*$"
   values:
     affinity:
       nodeAffinity:

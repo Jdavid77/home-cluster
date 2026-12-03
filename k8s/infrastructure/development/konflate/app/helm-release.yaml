@@ -4,10 +4,13 @@ kind: HelmRelease
 metadata:
   name: konflate
 spec:
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: konflate
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/home-operations/charts/konflate
+      ref:
+        tag: 0.7.0
   interval: 1h
   values:
     config:

@@ -6,7 +6,10 @@ metadata:
   namespace: ate-system
 spec:
   interval: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/kagent-dev/substrate/helm/substrate-crds
+      ref:
+        tag: 1.0.1

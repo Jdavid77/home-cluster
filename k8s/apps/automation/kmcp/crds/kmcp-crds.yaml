@@ -5,7 +5,10 @@ metadata:
   name: &app kmcp-crds
 spec:
   interval: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/kagent-dev/kmcp/helm/kmcp-crds
+      ref:
+        tag: 0.4.0

@@ -6,10 +6,18 @@ metadata:
 spec:
   interval: 30m
   timeout: 15m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: kromgo
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/home-operations/charts/kromgo
+      ref:
+        tag: 0.16.4
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: '^https://token.actions.githubusercontent.com$'
+            subject: '^https://github.com/home-operations/kromgo.*$'
   values:
     existingConfigMap: kromgo-configmap
     deploymentAnnotations:

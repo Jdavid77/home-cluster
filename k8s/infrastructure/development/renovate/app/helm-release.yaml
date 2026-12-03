@@ -6,10 +6,13 @@ metadata:
 spec:
   interval: 15m
   timeout: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/mogenius/helm-charts/renovate-operator
+      ref:
+        tag: 7.0.0
   maxHistory: 2
   values:
     fullnameOverride: renovate-operator

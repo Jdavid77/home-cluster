@@ -7,10 +7,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: x509-certificate-exporter
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://quay.io/enix/charts/x509-certificate-exporter
+      ref:
+        tag: 4.2.4
   values:
     image:
       registry: ghcr.io

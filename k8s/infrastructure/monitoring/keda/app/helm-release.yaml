@@ -7,10 +7,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: keda
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/home-operations/charts-mirror/keda
+      ref:
+        tag: 2.21.1
   values:
     crds:
       install: true

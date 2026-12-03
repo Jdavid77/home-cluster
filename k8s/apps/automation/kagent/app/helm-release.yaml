@@ -8,10 +8,13 @@ spec:
   interval: 15m
   timeout: 12m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/kagent-dev/kagent/helm/kagent
+      ref:
+        tag: 1.0.1
   values:
     # ---------------------------------------------------------------------------
     # Controller

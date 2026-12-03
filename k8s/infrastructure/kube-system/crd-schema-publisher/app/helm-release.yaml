@@ -7,10 +7,18 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 15m
+      url: oci://ghcr.io/sholdee/charts/crd-schema-publisher
+      ref:
+        tag: 2026.1121.63640
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/sholdee/crd-schema-publisher.*$"
   values:
     config:
       cfPagesProject: k8s-schemas-jnobrega

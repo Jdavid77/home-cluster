@@ -7,10 +7,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: kubelet-csr-approver
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/postfinance/charts/kubelet-csr-approver
+      ref:
+        tag: 1.2.16
   valuesFrom:
     - kind: ConfigMap
       name: kubelet-csr-approver-values

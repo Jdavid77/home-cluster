@@ -44,10 +44,14 @@ spec:
       namespace: actions-runner-system
     spec:
       interval: 30m
-      chartRef:
+      chart:
         kind: OCIRepository
-        name: gha-runner-scale-set
-        namespace: flux-system
+        spec:
+          interval: 5m
+          url: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+          ref:
+            # renovate: datasource=docker depName=ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set
+            tag: 0.15.1
       install:
         remediation:
           retries: 3

@@ -8,10 +8,18 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: volsync
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/home-operations/charts-mirror/volsync
+      ref:
+        tag: 0.17.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/home-operations/.*$"
   values:
     manageCRDs: true
     metrics:

@@ -76,10 +76,19 @@ spec:
       namespace: backup
     spec:
       interval: 5m
-      chartRef:
+      chart:
         kind: OCIRepository
-        name: app-template
-        namespace: flux-system
+        spec:
+          interval: 5m
+          url: oci://ghcr.io/bjw-s-labs/helm/app-template
+          ref:
+            # renovate: datasource=docker depName=ghcr.io/bjw-s-labs/helm/app-template
+            tag: 5.3.0
+          verify:
+            provider: cosign
+            matchOIDCIdentity:
+              - issuer: "^https://token.actions.githubusercontent.com$"
+                subject: "^https://github.com/bjw-s-labs/.*$"
       install:
         remediation:
           retries: 3

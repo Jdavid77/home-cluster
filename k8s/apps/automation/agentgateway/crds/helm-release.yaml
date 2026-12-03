@@ -5,7 +5,10 @@ metadata:
   name: &app agentgateway-crds
 spec:
   interval: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/agentgateway/charts/agentgateway-crds
+      ref:
+        tag: v1.7.0

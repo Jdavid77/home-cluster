@@ -7,9 +7,12 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: gha-runner-scale-set-controller
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/actions/actions-runner-controller-charts/gha-runner-scale-set-controller
+      ref:
+        tag: 0.15.1
   values:
     fullnameOverride: *app

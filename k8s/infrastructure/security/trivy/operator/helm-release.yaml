@@ -6,10 +6,13 @@ metadata:
 spec:
   interval: 15m
   timeout: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: trivy-operator
-    namespace: flux-system
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/aquasecurity/helm-charts/trivy-operator
+      ref:
+        tag: 0.32.1
   maxHistory: 2
   values:
 

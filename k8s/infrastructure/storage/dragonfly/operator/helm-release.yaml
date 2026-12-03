@@ -5,10 +5,13 @@ metadata:
   name: dragonfly-operator
 spec:
   interval: 1h
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: dragonfly-operator
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/dragonflydb/dragonfly-operator/helm/dragonfly-operator
+      ref:
+        tag: v1.8.0
   values:
     replicaCount: 1
     crds:

@@ -7,7 +7,10 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: prometheus-operator-crds
-    namespace: flux-system
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/prometheus-community/charts/prometheus-operator-crds
+      ref:
+        tag: 33.0.2

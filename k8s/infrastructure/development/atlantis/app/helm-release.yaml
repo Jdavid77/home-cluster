@@ -6,10 +6,18 @@ metadata:
 spec:
   interval: 15m
   timeout: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: *app
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/runatlantis/charts/atlantis
+      ref:
+        tag: 7.8.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/runatlantis/.*$"
   maxHistory: 2
   values:
     podTemplate:

@@ -7,10 +7,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: grafana-operator
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/grafana/helm-charts/grafana-operator
+      ref:
+        tag: 5.26.0
   valuesFrom:
     - kind: ConfigMap
       name: grafana-values

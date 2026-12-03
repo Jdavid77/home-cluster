@@ -7,10 +7,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: spegel
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/spegel-org/helm-charts/spegel
+      ref:
+        tag: 0.8.2
   valuesFrom:
     - kind: ConfigMap
       name: spegel-values
