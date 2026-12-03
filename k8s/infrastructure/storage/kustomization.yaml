@@ -11,4 +11,5 @@ resources:
   - ./omv/ks.yaml
 components:
   - ../../components/alerts/alertmanager
+  - ../../components/repos/app-template
   - ../../components/grafana/folder
