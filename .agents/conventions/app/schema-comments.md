@@ -49,7 +49,7 @@ Files that do not need schema comments:
 - `config.yaml`
 - `kustomizeconfig.yaml`
 
-Note: `_*.yaml` component template files (e.g. `_local.yaml`) ARE skipped by Flux validation (because `${APP}` substitutions fail regex rules) but **do still get schema comments** for editor support.
+Note: files under `k8s/components/` (e.g. `local.yaml`) ARE skipped by Flux validation (because `${APP}` substitutions fail regex rules) but **do still get schema comments** for editor support.
 
 ## API groups that do NOT get schema comments
 

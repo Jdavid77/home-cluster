@@ -14,7 +14,7 @@ validate:
     # app config dirs (doc2vec, gatus, kromgo, live-metrics, zot); basename match, no manifests in any
     - config
     # component templates — ${APP} substitution always fails name/value regex
-    - '_*.yaml'
+    - components
   skipJSONPath:
     - Secret:/sops
   failFast: true
