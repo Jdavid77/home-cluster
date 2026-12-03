@@ -39,7 +39,7 @@ Shared reusable Kustomize components included via `components:` in `ks.yaml`. Av
 | `components/volsync/remote` | Remote restic backup via Cloudflare R2 |
 | `components/keda` | KEDA ScaledObject that scales an app to zero while its dependencies (NFS, Postgres, …) are down |
 | `components/alerts/` | Alerting rules |
-| `components/flux/` | Flux-related components |
+| `components/images/` | Image update automation and registry credentials |
 | `components/grafana/` | Grafana dashboards/datasources |
 | `components/middlewares/` | Envoy middleware configs |
 | `components/storage/` | Per-app Dragonfly instance, with snapshots to Garage |

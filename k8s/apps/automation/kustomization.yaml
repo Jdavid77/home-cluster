@@ -13,5 +13,5 @@ resources:
   - ./rag/ks.yaml
 components:
   - ../../components/alerts/alertmanager
-  - ../../components/flux/ghcr
-  - ../../components/flux/image-automation
+  - ../../components/images/ghcr
+  - ../../components/images/automation
