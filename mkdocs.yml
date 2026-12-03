@@ -34,6 +34,7 @@ nav:
   - Overview: index.md
   - Migrations:
       - Flux to external artifacts: migrations/flux-external-artifacts.md
+      - Flux to inline charts: migrations/flux-inline-charts.md
       - NFS to one share: migrations/nfs-single-share.md
       - Obsidian B2 to R2: migrations/obsidian-b2-to-r2.md
       - OMV compose to its own repo: migrations/omv-compose-repo.md
