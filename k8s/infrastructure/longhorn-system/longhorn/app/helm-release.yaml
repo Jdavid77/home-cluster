@@ -7,10 +7,18 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: longhorn
-    namespace: flux-system
+    spec:
+      interval: 1h
+      url: oci://ghcr.io/home-operations/charts-mirror/longhorn
+      ref:
+        tag: 1.13.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/home-operations/.*$"
   valuesFrom:
     - kind: ConfigMap
       name: longhorn-values

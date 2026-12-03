@@ -8,10 +8,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: external-secrets
-    namespace: flux-system
+    spec:
+      interval: 15m
+      url: oci://ghcr.io/external-secrets/charts/external-secrets
+      ref:
+        tag: 2.15.0
   values:
     grafanaDashboard:
       enabled: true

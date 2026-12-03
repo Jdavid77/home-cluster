@@ -8,10 +8,13 @@ spec:
   interval: 15m
   timeout: 5m
   maxHistory: 2
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: cert-manager
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://quay.io/jetstack/charts/cert-manager
+      ref:
+        tag: v1.21.3
   values:
     global:
       nodeSelector:
