@@ -1,0 +1,38 @@
+# the app's only zot identity: used by the image scan and the pull secret
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: zot-${ZOT_IMAGE}
+  annotations:
+    credential.auth.fluxcd.io/provider: kubernetes
+    credential.auth.fluxcd.io/type: jwt
+    credential.auth.fluxcd.io/audiences: zot
+    credential.auth.fluxcd.io/username: zot
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: zot-${ZOT_IMAGE}
+rules:
+  - apiGroups:
+      - ""
+    resources:
+      - secrets
+    resourceNames:
+      - zot-${ZOT_IMAGE}-pull
+    verbs:
+      - get
+      - patch
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: zot-${ZOT_IMAGE}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: zot-${ZOT_IMAGE}
+subjects:
+  - kind: ServiceAccount
+    name: zot-${ZOT_IMAGE}

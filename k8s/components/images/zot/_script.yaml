@@ -1,0 +1,21 @@
+# $VAR only: flux would substitute the braced form
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: zot-${ZOT_IMAGE}-rotate
+data:
+  rotate.sh: |
+    #!/bin/sh
+    set -eu
+
+    docker_config() {
+      auth=$(printf 'zot:%s' "$(cat /var/run/secrets/zot/token)" | base64 | tr -d '\n')
+      printf '{"auths":{"registry.jnobrega.com":{"auth":"%s"}}}' "$auth" | base64 | tr -d '\n'
+    }
+
+    write_patch() {
+      printf '{"data":{".dockerconfigjson":"%s"}}' "$(docker_config)" > /tmp/patch.json
+    }
+
+    write_patch
+    kubectl patch secret "$SECRET_NAME" --type merge --patch-file /tmp/patch.json
