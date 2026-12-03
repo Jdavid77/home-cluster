@@ -10,13 +10,11 @@ The main operational area. All cluster workloads live here and are reconciled by
 
 ### `k8s/flux/`
 
-The Flux entrypoint, with one file per root Kustomization: `repos.yaml`, `infrastructure.yaml` and `apps.yaml`. Changes here affect the entire cluster.
+The Flux entrypoint, with one file per root Kustomization: `infrastructure.yaml` and `apps.yaml`. Changes here affect the entire cluster.
 
 `generators.yaml` holds the ArtifactGenerators, one per tree. They make an ExternalArtifact for each app folder, which the app's `ks.yaml` uses as its source.
 
-`k8s/flux/repos/oci/` declares all `OCIRepository` sources (one file per Helm chart). When adding a new app:
-- If it has its own Helm chart → add a new OCIRepository file here following the existing pattern.
-- If it is a generic workload → reference the existing `app-template` OCIRepository (already declared), no new file needed.
+Chart sources aren't declared here. Each HelmRelease has its own inline chart, see `.agents/conventions/app/helm-release.md`.
 
 ### `k8s/apps/` and `k8s/infrastructure/`
 

@@ -10,6 +10,5 @@ resources:
   - ./akeyless/ks.yaml
 components:
   - ../../components/alerts/alertmanager
-  - ../../components/repos/app-template
   - ../../components/grafana/folder
   - ../../components/images/automation

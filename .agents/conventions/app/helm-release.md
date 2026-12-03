@@ -1,6 +1,6 @@
 # HelmRelease Conventions
 
-All apps use the `app-template` chart deployed as an OCIRepository from `flux-system`.
+All apps use the `app-template` chart. Every HelmRelease declares its chart inline under `spec.chart`, and Flux generates the OCIRepository from it. Keep the `verify` block whenever the chart is signed.
 
 ## Skeleton
 
@@ -13,10 +13,18 @@ metadata:
 spec:
   interval: 15m
   timeout: 5m
-  chartRef:
+  chart:
     kind: OCIRepository
-    name: app-template
-    namespace: flux-system
+    spec:
+      interval: 5m
+      url: oci://ghcr.io/bjw-s-labs/helm/app-template
+      ref:
+        tag: 5.3.0
+      verify:
+        provider: cosign
+        matchOIDCIdentity:
+          - issuer: "^https://token.actions.githubusercontent.com$"
+            subject: "^https://github.com/bjw-s-labs/.*$"
   maxHistory: 2
   values:
     controllers:

@@ -12,6 +12,5 @@ resources:
   - ./shelfmark/ks.yaml
 components:
   - ../../components/alerts/alertmanager
-  - ../../components/repos/app-template
   - ../../components/images/ghcr
   - ../../components/images/automation

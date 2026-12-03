@@ -48,7 +48,6 @@ Secret rotation is not automated yet.
 
 - The NAS Postgres (postgres18) at `192.168.1.84:5432`.
 - A Garage bucket reachable at `http://garage.storage.svc.cluster.local:3900`.
-- The OCIRepositories `substrate`, `substrate-crds`, `substrate-podcert` and `substrate-atelet` in `k8s/flux/repos/oci/`.
 - Outbound access to `raw.githubusercontent.com`: `db/kustomization.yaml` fetches the setup scripts on every reconcile.
 
 ## Database

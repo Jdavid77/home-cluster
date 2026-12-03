@@ -5,8 +5,6 @@ metadata:
   name: apps
   namespace: flux-system
 spec:
-  dependsOn:
-    - name: repos
   interval: 10m
   path: ./k8s/apps
   prune: true
