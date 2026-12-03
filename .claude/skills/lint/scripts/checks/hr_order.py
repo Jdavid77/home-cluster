@@ -14,7 +14,7 @@ _VALUES_RE = re.compile(r'^  values:\s*$')
 def release_sections(lines):
     """Return the sections of an app-template release, each before the ones inside it:
     values, then each controller, then each of its containers."""
-    if not any('name: app-template' in line for line in lines):
+    if not any('/helm/app-template' in line for line in lines):
         return []
     values_line = next((i for i, line in enumerate(lines) if _VALUES_RE.match(line)), -1)
     if values_line == -1:
