@@ -1,6 +1,6 @@
 # HelmRelease Conventions
 
-All apps use the `app-template` chart. Every HelmRelease declares its chart inline under `spec.chart`, and Flux generates the OCIRepository from it. Keep the `verify` block whenever the chart is signed.
+All apps use the `app-template` chart. Every HelmRelease declares its chart inline under `spec.chart`, and Flux generates the OCIRepository from it.
 
 ## Skeleton
 
@@ -47,6 +47,23 @@ spec:
           http:
             port: &port 8080
     # route — see routing.md for the full route block
+```
+
+## Chart source
+
+- Never use `chartRef` or write an OCIRepository for a chart.
+- `app-template`: copy the `chart` block, with its current tag, from an existing release. Every release uses the same one.
+- Other charts: use an OCI registry and pin `ref.tag`.
+- Add `verify` when the chart has a keyless cosign signature, and leave it out otherwise: it blocks an unsigned chart.
+- Match `subject` to the repo whose workflow signs the chart. For a new `verify` block, prefer the exact repo (`^https://github.com/cilium/cilium/.*$`) over the whole org. The signing repo isn't always the one in the chart URL, so read it from the signing certificate.
+- After pushing, the generated source `<namespace>-<release>` must show `SourceVerified=True`.
+
+In a ResourceSet's `resourcesTemplate`, Renovate can't see the chart, so annotate the tag:
+
+```yaml
+ref:
+  # renovate: datasource=docker depName=ghcr.io/bjw-s-labs/helm/app-template
+  tag: 5.3.0
 ```
 
 ## Ordering
