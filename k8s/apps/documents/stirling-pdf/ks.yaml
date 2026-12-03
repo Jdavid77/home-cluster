@@ -13,9 +13,8 @@ spec:
   path: ./k8s/apps/documents/stirling-pdf/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: stirling-pdf
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

@@ -13,9 +13,8 @@ spec:
   path: ./k8s/apps/default/vaultwarden/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: vaultwarden
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

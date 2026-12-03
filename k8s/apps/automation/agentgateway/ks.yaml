@@ -8,9 +8,8 @@ spec:
   path: ./k8s/apps/automation/agentgateway/crds
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: agentgateway
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -33,9 +32,8 @@ spec:
   path: ./k8s/apps/automation/agentgateway/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: agentgateway
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -58,9 +56,8 @@ spec:
   path: ./k8s/apps/automation/agentgateway/gateway
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: agentgateway
   wait: true
   interval: 30m
   retryInterval: 2m
@@ -80,9 +77,8 @@ spec:
   path: ./k8s/apps/automation/agentgateway/models
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: agentgateway
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ExternalSecret

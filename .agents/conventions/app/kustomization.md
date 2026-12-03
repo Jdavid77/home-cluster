@@ -39,9 +39,19 @@ timeout: 15m
 
 `timeout` may be shortened for fast-converging system components (e.g. `3m` for operators), but `15m` is the default for all apps.
 
-## Fixed `sourceRef`
+## `sourceRef`
 
-Always the same:
+In `k8s/apps`, it is the ExternalArtifact named after the app's folder, not after the Kustomization. Every Kustomization in one `ks.yaml` uses the same artifact, and there is no `namespace`:
+
+```yaml
+sourceRef:
+  kind: ExternalArtifact
+  name: my-app
+```
+
+`k8s/flux/generators.yaml` generates one artifact per app folder, in the namespace of its parent folder. An artifact holds only that folder and `k8s/components`, so a Kustomization can't use files from another app.
+
+In `k8s/infrastructure`, it is still the whole repo:
 
 ```yaml
 sourceRef:
@@ -49,6 +59,8 @@ sourceRef:
   name: home-cluster
   namespace: flux-system
 ```
+
+`dependsOn` waits for the dependency to apply the same revision only when both use the same source. Between different sources it only waits for the dependency to be Ready.
 
 ## `&app` anchor
 
@@ -119,9 +131,8 @@ spec:
   path: ./k8s/apps/default/my-app/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: my-app
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease

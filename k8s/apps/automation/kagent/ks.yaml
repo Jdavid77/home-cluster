@@ -8,9 +8,8 @@ spec:
   path: ./k8s/apps/automation/kagent/crds
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kagent
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -41,9 +40,8 @@ spec:
   path: ./k8s/apps/automation/kagent/app
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kagent
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
@@ -73,9 +71,8 @@ spec:
   path: ./k8s/apps/automation/kagent/models
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kagent
   wait: true
   interval: 30m
   retryInterval: 2m
@@ -95,9 +92,8 @@ spec:
   path: ./k8s/apps/automation/kagent/agents
   prune: true
   sourceRef:
-    kind: GitRepository
-    name: home-cluster
-    namespace: flux-system
+    kind: ExternalArtifact
+    name: kagent
   wait: true
   interval: 30m
   retryInterval: 2m
