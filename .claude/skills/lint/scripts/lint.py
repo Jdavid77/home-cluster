@@ -6,7 +6,7 @@ from checks.hr_order import check_helm_release_order
 from checks.hr_spacing import check_helm_release_spacing
 from checks.ks_order import check_ks_yaml_order
 from checks.llm_agent_auth import check_llm_agent_auth
-from checks.schema_comments import check_schema_comments
+from checks.schema_comments import check_schema_comments, check_schema_urls
 from repo import REPO_ROOT
 
 
@@ -29,6 +29,15 @@ if __name__ == "__main__":
         print(f"[Check 1] Missing or misplaced yaml-language-server schema comment — {len(schema_issues)} file(s):")
         for f in schema_issues:
             print(f"  {f}")
+
+    url_issues = check_schema_urls()
+    if url_issues:
+        all_passed = False
+        print(f"[Check 1] Schema comment URL doesn't match the resource's apiVersion and kind — {len(url_issues)} document(s):")
+        for filepath, found, expected in url_issues:
+            print(f"  {filepath}")
+            print(f"    found:    {found}")
+            print(f"    expected: {expected}")
 
     ks_issues = check_ks_yaml_order()
     if ks_issues:

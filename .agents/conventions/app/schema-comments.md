@@ -12,6 +12,8 @@ Use the custom schema server: `https://k8s-schemas-jnobrega.pages.dev/{Group}/{K
 - Kind: lowercase (e.g. `kustomization`, `helmrelease`, `externalsecret`)
 - Version: the API version (e.g. `v1`, `v2`)
 
+The URL must match the document's own `apiVersion` and `kind`, and no other schema host is used. The lint checks this, and `.claude/skills/lint/scripts/fixes/schema_urls.py` rewrites a wrong URL.
+
 Common examples:
 
 ```yaml
