@@ -5,3 +5,7 @@ resources:
   - config.yaml
   - gateway.yaml
   - policy.yaml
+  - route.yaml
+  - backend.yaml
+  - secret.yaml
+  - authn-policy.yaml
