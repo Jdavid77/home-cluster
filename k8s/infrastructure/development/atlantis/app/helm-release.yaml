@@ -23,6 +23,9 @@ spec:
     podTemplate:
       annotations:
         reloader.stakater.com/auto: "true"
+      # the dragonfly network policy admits pods by this label
+      labels:
+        app.kubernetes.io/name: atlantis
     atlantisUrl: "https://atlantis.jnobrega.com"
     orgAllowlist: "github.com/Jdavid77/home-cluster"
     awsSecretName: atlantis-aws

@@ -4,3 +4,4 @@ kind: Component
 resources:
   - ./dragonfly.yaml
   - ./secret.yaml
+  - ./network-policy.yaml
