@@ -13,4 +13,4 @@ spec:
       interval: 5m
       url: oci://ghcr.io/agentgateway/charts/agentgateway
       ref:
-        tag: v1.7.0
+        tag: v1.8.1
