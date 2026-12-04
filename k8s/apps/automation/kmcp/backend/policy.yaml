@@ -41,9 +41,9 @@ spec:
           - offline_access
           bearerMethodsSupported:
           - header
-    # Allow only tokens from members of the mcp-agent group
+    # Allow only tokens from members of the agentgateway-mcp-users group
     authorization:
       action: Allow
       policy:
         matchExpressions:
-        - '"mcp-agent" in jwt.groups'
+        - '"agentgateway-mcp-users" in jwt.groups'
