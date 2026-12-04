@@ -41,7 +41,7 @@ spec:
           gatus-sidecar:
             image:
               repository: ghcr.io/home-operations/gatus-sidecar
-              tag: 0.6.1@sha256:32a9294fab6cf17f4afa5f6b470747175a29432e5edb3de09c2304a8303a7277
+              tag: 0.6.2@sha256:646ceebf209ef2aee492814babf9622adf0aa6f71bebab5e55642326bf708a06
             args:
               - --auto-httproute
               - --enable-httproute
