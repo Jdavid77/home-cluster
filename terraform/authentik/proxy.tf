@@ -21,6 +21,7 @@ module "proxy" {
   authentik_proxy_application_name     = each.value.authentik_proxy_application_name
   authentik_proxy_application_icon_url = each.value.authentik_proxy_application_icon_url
   authentik_proxy_external_host        = each.value.authentik_proxy_external_host
+  authentik_proxy_access_groups        = lookup(each.value, "authentik_proxy_access_groups", null)
 }
 
 data "authentik_outpost" "embedded" {

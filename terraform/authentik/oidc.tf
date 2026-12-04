@@ -7,6 +7,7 @@ locals {
       authentik_oidc_client_type             = "confidential"
       authentik_oidc_sub_mode                = "hashed_user_id"
       authentik_oidc_redirect_uris           = [{ url = "https://grafana.${local.external_host}/login/generic_oauth" }]
+      authentik_oidc_access_groups           = ["grafana-admins", "grafana-viewers"]
     },
     {
       authentik_oidc_application_name        = "Linkding"
@@ -50,4 +51,5 @@ module "oidc" {
   authentik_oidc_sub_mode                = each.value.authentik_oidc_sub_mode
   authentik_oidc_grant_types             = lookup(each.value, "authentik_oidc_grant_types", null)
   authentik_oidc_offline_access          = lookup(each.value, "authentik_oidc_offline_access", false)
+  authentik_oidc_access_groups           = lookup(each.value, "authentik_oidc_access_groups", null)
 }

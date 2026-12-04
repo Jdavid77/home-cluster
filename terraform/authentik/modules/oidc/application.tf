@@ -1,7 +1,3 @@
-locals {
-  application_name_normalized = replace(trimspace(var.authentik_oidc_application_name), " ", "-")
-}
-
 resource "authentik_application" "this" {
 
   name              = local.application_name_normalized

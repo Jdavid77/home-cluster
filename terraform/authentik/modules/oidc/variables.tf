@@ -61,3 +61,9 @@ variable "authentik_oidc_offline_access" {
   description = "Allow the offline_access scope, which makes Authentik issue refresh tokens."
   default     = false
 }
+
+variable "authentik_oidc_access_groups" {
+  type        = list(string)
+  description = "Groups created for this application and bound to it. Only their members can open it. Null creates <app-name>-users; an empty list leaves the app open to every user."
+  default     = null
+}
