@@ -12,5 +12,4 @@ resources:
   - ./shelfmark/ks.yaml
 components:
   - ../../components/alerts/alertmanager
-  - ../../components/images/ghcr
   - ../../components/images/automation
