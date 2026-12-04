@@ -6,10 +6,7 @@ metadata:
   namespace: development
 spec:
   discoveryFilters:
-    - "Jdavid77/home-cluster"
-    - "Jdavid77/omv-compose"
-    - "Jdavid77/custom-mcps"
-    - "Jdavid77/pdf2md"
+    - "Jdavid77/*"
   extraEnv:
     - name: LOG_LEVEL
       value: debug
@@ -17,6 +14,9 @@ spec:
       value: '["pnpm run bundle"]'
     - name: RENOVATE_PLATFORM_COMMIT
       value: "true"
+    # Skip repos without a Renovate config, so none get an onboarding PR
+    - name: RENOVATE_REQUIRE_CONFIG
+      value: required
     - name: DOCKERHUB_USERNAME
       valueFrom:
         secretKeyRef:
