@@ -85,6 +85,30 @@ spec:
             port: *port
           grpc:
             port: 6334
+    route:
+      app:
+        parentRefs:
+          - kind: Gateway
+            name: internal
+            namespace: network
+            sectionName: websecure
+        hostnames:
+          - qdrant.jnobrega.com
+        rules:
+          - matches:
+              - path:
+                  type: Exact
+                  value: /
+            filters:
+              - type: RequestRedirect
+                requestRedirect:
+                  path:
+                    type: ReplaceFullPath
+                    replaceFullPath: /dashboard
+                  statusCode: 302
+          - backendRefs:
+              - name: *app
+                port: *port
     persistence:
       storage:
         type: persistentVolumeClaim

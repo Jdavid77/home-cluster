@@ -5,6 +5,9 @@ metadata:
   name: &app qdrant
 spec:
   targetNamespace: automation
+  dependsOn:
+    - name: envoy
+      namespace: network
   path: ./k8s/apps/automation/rag/qdrant
   prune: true
   sourceRef:
