@@ -62,7 +62,7 @@
               "users": [
                 "system:serviceaccount:media:zot-grimmory",
                 "system:serviceaccount:media:zot-shelfmark",
-                "system:serviceaccount:default:zot-rendercv",
+                "system:serviceaccount:personal:zot-rendercv",
                 "system:serviceaccount:automation:zot-n8n-mcp"
               ],
               "actions": ["read"],

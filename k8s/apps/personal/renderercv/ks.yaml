@@ -4,7 +4,7 @@ kind: Kustomization
 metadata:
   name: &app renderercv
 spec:
-  targetNamespace: default
+  targetNamespace: personal
   dependsOn:
     - name: zot
       namespace: storage
@@ -14,7 +14,7 @@ spec:
       namespace: network
     - name: external-secrets-store
       namespace: external-secrets
-  path: ./k8s/apps/default/renderercv/app
+  path: ./k8s/apps/personal/renderercv/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
@@ -23,7 +23,7 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: renderercv
-      namespace: default
+      namespace: personal
   components:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote

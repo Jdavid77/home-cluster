@@ -7,10 +7,7 @@ resources:
   - excalidash/ks.yaml
   - filebrowser/ks.yaml
   - linkding/ks.yaml
-  - littlelink/ks.yaml
   - mealie/ks.yaml
-  - renderercv/ks.yaml
-  - personal-blog/ks.yaml
   - vaultwarden/ks.yaml
   - wallos/ks.yaml
 components:
