@@ -24,6 +24,7 @@ spec:
       priorityClassName: system-node-critical
       nodeSelector:
         kubernetes.io/hostname: hp-worker3
+
     controllers:
       amd-gpu-labeller:
         type: daemonset
@@ -54,6 +55,7 @@ spec:
                 memory: 64Mi
         pod:
           automountServiceAccountToken: true
+
     persistence:
       sys:
         type: hostPath
@@ -66,8 +68,10 @@ spec:
         hostPath: /dev
         globalMounts:
           - path: /dev
+
     serviceAccount:
       *app : {}
+
     rbac:
       roles:
         *app :

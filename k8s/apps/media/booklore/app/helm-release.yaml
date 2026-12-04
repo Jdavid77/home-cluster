@@ -23,6 +23,7 @@ spec:
     defaultPodOptions:
       imagePullSecrets:
         - name: zot-grimmory-pull
+
     controllers:
       *app:
         containers:
@@ -86,12 +87,14 @@ spec:
                   secretKeyRef:
                     name: booklore-secret
                     key: DATABASE_ROOT_PASSWORD
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: *port
+
     route:
       main:
         parentRefs:
@@ -105,6 +108,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       data:
         existingClaim: *app

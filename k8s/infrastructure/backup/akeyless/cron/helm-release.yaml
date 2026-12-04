@@ -27,6 +27,7 @@ spec:
         runAsUser: 65534
         runAsGroup: 65534
         seccompProfile: {type: RuntimeDefault}
+
     controllers:
       pg-backup-s3:
         type: cronjob

@@ -28,6 +28,7 @@ spec:
         fsGroup: 100
         fsGroupChangePolicy: OnRootMismatch
         seccompProfile: {type: RuntimeDefault}
+
     controllers:
       garage:
         annotations:
@@ -51,6 +52,7 @@ spec:
                 cpu: 100m
               limits:
                 memory: 512Mi
+
     service:
       app:
         ports:
@@ -58,6 +60,7 @@ spec:
             port: &port 3900
           api:
             port: &api-port 3903
+
     route:
       s3:
         parentRefs:
@@ -89,6 +92,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *api-port
+
     persistence:
       config:
         enabled: true
@@ -109,6 +113,7 @@ spec:
         path: /k8s/garage-meta
         globalMounts:
           - path: /meta
+
     configMaps:
       config:
         data:
@@ -131,6 +136,7 @@ spec:
 
             [admin]
             api_bind_addr = "[::]:3903"
+
     serviceMonitor:
       main:
         enabled: true

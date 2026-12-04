@@ -22,5 +22,6 @@ spec:
             subject: "^https://github.com/home-operations/.*$"
   values:
     manageCRDs: true
+
     metrics:
       disableAuth: true

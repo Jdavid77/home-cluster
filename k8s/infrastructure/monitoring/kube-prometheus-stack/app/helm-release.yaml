@@ -21,7 +21,9 @@ spec:
   values:
     crds:
       enabled: false
+
     cleanPrometheusOperatorObjectNames: true
+
     alertmanager:
       route:
         main:
@@ -51,6 +53,7 @@ spec:
               resources:
                 requests:
                   storage: 1Gi
+
     kubelet:
       enabled: true
       serviceMonitor:
@@ -62,6 +65,7 @@ spec:
           - action: drop
             sourceLabels: ["__name__"]
             regex: (rest_client_request_duration_seconds_bucket|rest_client_request_duration_seconds_sum|rest_client_request_duration_seconds_count)
+
     kubeApiServer:
       enabled: true
       serviceMonitor:
@@ -72,16 +76,21 @@ spec:
           - action: drop
             sourceLabels: ["__name__"]
             regex: (apiserver_response_sizes_bucket|apiserver_watch_events_sizes_bucket)
+
     kubeControllerManager:
       enabled: false
+
     kubeEtcd:
       service:
         selector:
           k8s-app: kube-controller-manager
+
     kubeScheduler:
       enabled: false
+
     kubeProxy:
       enabled: false
+
     prometheusOperator:
       nodeSelector:
         kubernetes.io/hostname: localstorage-worker1
@@ -93,6 +102,7 @@ spec:
           limits:
             cpu: 300m
             memory: 100Mi
+
     prometheus:
       route:
         main:
@@ -145,8 +155,10 @@ spec:
               resources:
                 requests:
                   storage: 100Gi
+
     nodeExporter:
       enabled: true
+
     prometheus-node-exporter:
       resources:
         requests:
@@ -164,8 +176,10 @@ spec:
               replacement: $1
               sourceLabels: ["__meta_kubernetes_pod_node_name"]
               targetLabel: node
+
     kubeStateMetrics:
       enabled: true
+
     kube-state-metrics:
       fullnameOverride: kube-state-metrics
       prometheus:
@@ -177,6 +191,7 @@ spec:
               replacement: $1
               sourceLabels: ["__meta_kubernetes_pod_node_name"]
               targetLabel: node
+
     grafana:
       enabled: false
       defaultDashboardsEnabled: false

@@ -23,21 +23,26 @@ spec:
   values:
     grafanaDashboard:
       enabled: true
+
     global:
       nodeSelector:
         node-role.kubernetes.io/control-plane: ""
       tolerations:
         - key: node-role.kubernetes.io/control-plane
           effect: NoSchedule
+
     serviceAccount:
       create: true
       automount: false
+
     serviceMonitor:
       enabled: true
+
     resources:
       requests:
         cpu: 10m
         memory: 32Mi
+
     extraVolumes:
       - name: serviceaccount-token
         projected:
@@ -57,10 +62,12 @@ spec:
                     fieldRef:
                       apiVersion: v1
                       fieldPath: metadata.namespace
+
     extraVolumeMounts:
       - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
         name: serviceaccount-token
         readOnly: true
+
     webhook:
       certManager:
         enabled: false
@@ -94,6 +101,7 @@ spec:
         requests:
           cpu: 10m
           memory: 32Mi
+
     certController:
       serviceAccount:
         create: true

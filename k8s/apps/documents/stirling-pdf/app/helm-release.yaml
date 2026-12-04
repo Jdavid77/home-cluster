@@ -53,12 +53,14 @@ spec:
                 memory: 700M
               limits:
                 memory: 2Gi
+
     service:
       stirling:
         controller: stirling
         ports:
           http:
             port: &port 8080
+
     route:
       main:
         hostnames: ["pdf.jnobrega.com"]
@@ -70,6 +72,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       tmpfs:
         type: emptyDir

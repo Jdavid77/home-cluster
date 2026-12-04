@@ -59,6 +59,7 @@ spec:
             runAsNonRoot: true
             fsGroup: 100
             fsGroupChangePolicy: OnRootMismatch
+
     service:
       server:
         controller: server
@@ -70,6 +71,7 @@ spec:
         ports:
           http:
             port: 6379
+
     route:
       frontend:
         parentRefs:
@@ -83,6 +85,7 @@ spec:
           - backendRefs:
               - name: immich-server
                 port: *port
+
     persistence:
       matplotlib:
         type: emptyDir

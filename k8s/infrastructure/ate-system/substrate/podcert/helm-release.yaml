@@ -15,7 +15,9 @@ spec:
         tag: 1.0.1
   values:
     createNamespace: false
+
     # Namespace containing the Substrate API server.
     postgresClientNamespace: ate-system
+
     # Service account used by the Substrate API server.
     postgresClientServiceAccount: ate-api-server

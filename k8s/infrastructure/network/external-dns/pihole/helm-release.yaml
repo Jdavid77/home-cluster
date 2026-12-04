@@ -22,8 +22,10 @@ spec:
             subject: "^https://github.com/home-operations/.*$"
   values:
     fullnameOverride: *app
+
     provider:
       name: pihole
+
     env:
       - name: &name EXTERNAL_DNS_PIHOLE_PASSWORD
         valueFrom:
@@ -34,14 +36,18 @@ spec:
         value: "6"
       - name: EXTERNAL_DNS_PIHOLE_TLS_SKIP_VERIFY
         value: "true"
+
     podAnnotations:
       secret.reloader.stakater.com/reload: *secret
+
     extraArgs:
       - --pihole-server=http://192.168.1.139
       - --gateway-label-filter=external-dns.internal/provider=pi-hole
+
     registry: noop
     policy: upsert-only
     sources: ["service", "gateway-httproute"]
     domainFilters: ["jnobrega.com"]
+
     serviceMonitor:
       enabled: true

@@ -24,6 +24,7 @@ spec:
       automountServiceAccountToken: false
       imagePullSecrets:
         - name: gh-secret
+
     controllers:
       *app:
         containers:
@@ -45,12 +46,14 @@ spec:
             runAsGroup: 101
             runAsNonRoot: true
             fsGroup: 101
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: &port 8080
+
     route:
       main:
         parentRefs:

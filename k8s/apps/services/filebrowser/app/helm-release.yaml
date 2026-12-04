@@ -68,12 +68,14 @@ spec:
             fsGroup: 100
             fsGroupChangePolicy: OnRootMismatch
             supplementalGroups: [10000]
+
     service:
       app:
         controller: filebrowser
         ports:
           http:
             port: *port
+
     route:
       main:
         parentRefs:
@@ -87,6 +89,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       # The old filebrowser.db and settings.json stay here until the cleanup
       data:

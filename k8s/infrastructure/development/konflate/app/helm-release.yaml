@@ -24,8 +24,10 @@ spec:
       prComments: true
       publicUrl: https://{{ .Release.Name }}.jnobrega.com
       appClientId: "1087240"
+
     secret:
       existingSecret: konflate-secret
+
     httpRoute:
       enabled: true
       parentRefs:
@@ -34,9 +36,11 @@ spec:
           sectionName: websecure
       hostnames:
         - "{{ .Release.Name }}.jnobrega.com"
+
     monitoring:
       serviceMonitor:
         enabled: true
+
     resources:
       requests:
         cpu: 50m

@@ -28,10 +28,13 @@ spec:
             - matchExpressions:
                 - key: node-role.kubernetes.io/control-plane
                   operator: DoesNotExist
+
     interval: 5m
     logLevel: debug
+
     provider:
       name: cloudflare
+
     env:
       - name: CF_API_EMAIL
         valueFrom:
@@ -43,23 +46,31 @@ spec:
           secretKeyRef:
             name: externaldns-secrets
             key: API_TOKEN
+
     extraArgs:
       - --cloudflare-proxied
       - --crd-source-apiversion=externaldns.k8s.io/v1alpha1
       - --crd-source-kind=DNSEndpoint
       - --gateway-name=external
+
     policy: sync
+
     sources:
       - crd
       - gateway-httproute
+
     txtPrefix: "k8s."
     txtOwnerId: "network"
+
     domainFilters:
       - "jnobrega.com"
+
     podAnnotations:
       secret.reloader.stakater.com/reload: externaldns-secrets
+
     serviceMonitor:
       enabled: true
+
     resources:
       requests:
         memory: 100Mi

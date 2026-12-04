@@ -113,11 +113,13 @@ spec:
           # Same priority as the llmkube embedding pod, which otherwise preempts
           # doc2vec when it scales up from zero for a crawl (equal priority can't preempt)
           priorityClassName: llmkube-normal
+
     service:
       app:
         ports:
           http:
             port: *port
+
     route:
       app:
         parentRefs:
@@ -131,6 +133,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         type: configMap

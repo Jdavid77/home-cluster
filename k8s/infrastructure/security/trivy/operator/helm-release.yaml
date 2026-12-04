@@ -30,7 +30,7 @@ spec:
       configAuditScannerScanOnlyCurrentRevisions: true
       annotations:
         reloader.stakater.com/auto: "true"
-    
+
     alternateReportStorage:
       enabled: true
       mountPath: "/mnt/data/trivy-operator"
@@ -52,7 +52,7 @@ spec:
       resources:
         limits:
           memory: 1Gi
-        
+
     nodeSelector:
       kubernetes.io/hostname: localstorage-worker1
 

@@ -23,6 +23,7 @@ spec:
     defaultPodOptions:
       imagePullSecrets:
         - name: gh-secret
+
     controllers:
       *app:
         annotations:
@@ -60,12 +61,14 @@ spec:
             runAsUser: 1001
             runAsGroup: 1001
             fsGroup: 1001
+
     service:
       main:
         controller: *app
         ports:
           http:
             port: &port 3000
+
     route:
       main:
         hostnames: ["curve.jnobrega.com"]
@@ -77,6 +80,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         enabled: true

@@ -86,12 +86,14 @@ spec:
             runAsGroup: 1000
             fsGroup: 1000
             fsGroupChangePolicy: "OnRootMismatch"
+
     service:
       n8n:
         controller: n8n
         ports:
           http:
             port: *port
+
     route:
       main:
         parentRefs:
@@ -105,6 +107,7 @@ spec:
           - backendRefs:
               - name: n8n
                 port: *port
+
     persistence:
       config:
         existingClaim: n8n
@@ -112,6 +115,7 @@ spec:
           n8n:
             n8n:
               - path: /home/node/.n8n
+
     serviceMonitor:
       main:
         enabled: true

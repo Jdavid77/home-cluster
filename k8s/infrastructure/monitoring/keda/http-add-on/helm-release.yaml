@@ -22,6 +22,7 @@ spec:
   values:
     crds:
       install: true
+
     # Chart defaults (3 interceptors + 3 scalers at 250m each) are sized for
     # production traffic; a single replica is plenty for in-cluster LLM calls.
     interceptor:
@@ -34,6 +35,7 @@ spec:
           memory: 32Mi
         limits:
           memory: 128Mi
+
     scaler:
       replicas: 1
       resources:
@@ -42,6 +44,7 @@ spec:
           memory: 32Mi
         limits:
           memory: 128Mi
+
     operator:
       resources:
         requests:

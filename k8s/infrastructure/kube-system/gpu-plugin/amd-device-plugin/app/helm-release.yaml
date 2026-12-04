@@ -24,6 +24,7 @@ spec:
       priorityClassName: system-node-critical
       nodeSelector:
         kubernetes.io/hostname: hp-worker3
+
     controllers:
       amd-device-plugin:
         type: daemonset
@@ -44,6 +45,7 @@ spec:
                 cpu: 10m
               limits:
                 memory: 64Mi
+
     persistence:
       device-plugins:
         type: hostPath

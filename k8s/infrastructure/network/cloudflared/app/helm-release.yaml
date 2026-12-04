@@ -26,6 +26,7 @@ spec:
         runAsUser: 65534
         runAsGroup: 65534
         seccompProfile: {type: RuntimeDefault}
+
     controllers:
       cloudflared:
         replicas: 2
@@ -96,12 +97,14 @@ spec:
                 memory: 105Mi
               limits:
                 memory: 105Mi
+
     service:
       cloudflared:
         controller: cloudflared
         ports:
           http:
             port: 8080
+
     persistence:
       config:
         type: configMap
@@ -117,6 +120,7 @@ spec:
           - path: /etc/cloudflared/creds/credentials.json
             subPath: credentials.json
             readOnly: true
+
     serviceMonitor:
       cloudflared:
         serviceName: cloudflared

@@ -69,12 +69,14 @@ spec:
               requests:
                 cpu: 175m
                 memory: 600Mi
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: *port
+
     route:
       app:
         parentRefs:
@@ -88,6 +90,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         enabled: true

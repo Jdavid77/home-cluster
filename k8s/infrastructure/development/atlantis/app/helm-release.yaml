@@ -26,9 +26,11 @@ spec:
       # the dragonfly network policy admits pods by this label
       labels:
         app.kubernetes.io/name: atlantis
+
     atlantisUrl: "https://atlantis.jnobrega.com"
     orgAllowlist: "github.com/Jdavid77/home-cluster"
     awsSecretName: atlantis-aws
+
     environment:
       ATLANTIS_ALLOW_CUSTOM_WORKFLOWS: "true"
       ATLANTIS_WRITE_GIT_CREDS: "true"
@@ -36,6 +38,7 @@ spec:
       ATLANTIS_GH_APP_SLUG: jnobrega-atlantis
       SOPS_AGE_KEY_FILE: /tmp/sops/age.agekey
       ATLANTIS_ENABLE_DIFF_MARKDOWN_FORMAT: "true"
+
     environmentSecrets:
       - name: ATLANTIS_GH_APP_ID
         secretKeyRef:
@@ -49,6 +52,7 @@ spec:
         secretKeyRef:
           name: atlantis-secret
           key: ATLANTIS_GH_WEBHOOK_SECRET
+
     # initConfig:
     #   enabled: true
     #   image: alpine:3.24.0
@@ -72,6 +76,7 @@ spec:
           items:
             - key: age.agekey
               path: age.agekey
+
     extraVolumeMounts:
       - name: gh-app-key
         mountPath: /tmp/atlantis-app-key.pem
@@ -81,12 +86,16 @@ spec:
         mountPath: /tmp/sops/age.agekey
         subPath: age.agekey
         readOnly: true
+
     defaultTFVersion: "1.9.0"
+
     service:
       type: ClusterIP
       targetPort: 4141
+
     ingress:
       enabled: false
+
     route:
       main:
         enabled: true
@@ -102,6 +111,7 @@ spec:
           - path:
               type: PathPrefix
               value: /
+
     extraManifests:
       - apiVersion: gateway.networking.k8s.io/v1
         kind: HTTPRoute
@@ -125,13 +135,16 @@ spec:
               backendRefs:
                 - name: atlantis
                   port: 80
+
     volumeClaim:
       enabled: true
       dataStorage: 5Gi
       storageClassName: "openebs-hostpath"
       accessModes: ["ReadWriteOnce"]
+
     nodeSelector:
       kubernetes.io/hostname: localstorage-worker1
+
     repoConfig: |
       ---
       metrics:
@@ -144,9 +157,12 @@ spec:
           apply_requirements:
             - mergeable
           delete_source_branch_on_merge: true
+
     servicemonitor:
       enabled: true
+
     lockingDbType: "redis"
+
     redis:
       host: dragonfly-atlantis.development.svc.cluster.local
       port: 6379

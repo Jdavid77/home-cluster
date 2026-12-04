@@ -18,14 +18,19 @@ spec:
   values:
     replicaCount: 1
     mountConfig: true
+
     # config lives in ./config/config.json (configMapGenerator); null stops the chart creating its own
     configFiles: null
+
     deploymentAnnotations:
       reloader.stakater.com/auto: "true"
+
     mountSecret: true
+
     secretFiles:
       htpasswd: |-
         admin:$2y$05$PAt5S8lT65jElESxVpaH/uzyFBgbAkRETa5sl7BT94ong0iqfhcHu
+
     env:
       - name: AWS_ACCESS_KEY_ID
         valueFrom:
@@ -37,8 +42,10 @@ spec:
           secretKeyRef:
             name: zot-s3
             key: AWS_SECRET_ACCESS_KEY
+
     service:
       type: ClusterIP
+
     httproute:
       enabled: true
       parentRefs:
@@ -52,4 +59,5 @@ spec:
             - path:
                 type: PathPrefix
                 value: /
+
     persistence: false

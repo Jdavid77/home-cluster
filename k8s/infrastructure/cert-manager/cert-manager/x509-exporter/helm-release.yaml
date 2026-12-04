@@ -22,5 +22,6 @@ spec:
   values:
     image:
       registry: ghcr.io
+
     grafana:
       createDashboard: true

@@ -36,6 +36,7 @@ spec:
         runAsGroup: 0
         seccompProfile:
           type: RuntimeDefault
+
     controllers:
       etcd-defrag:
         type: cronjob
@@ -77,6 +78,7 @@ spec:
                 memory: 32Mi
               limits:
                 memory: 128Mi
+
     persistence:
       certs:
         type: hostPath

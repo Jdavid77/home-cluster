@@ -23,6 +23,7 @@ spec:
     defaultPodOptions:
       imagePullSecrets:
         - name: gh-secret
+
     controllers:
       *app:
         type: cronjob
@@ -53,6 +54,7 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 1Gi
+
     persistence:
       books:
         type: nfs

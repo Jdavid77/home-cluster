@@ -49,11 +49,13 @@ spec:
                 cpu: 10m
               limits:
                 memory: 128Mi
+
     service:
       app:
         ports:
           http:
             port: &port 3909
+
     route:
       ui:
         parentRefs:
@@ -67,6 +69,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         enabled: true

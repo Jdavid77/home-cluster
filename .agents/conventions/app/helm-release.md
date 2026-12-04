@@ -40,12 +40,14 @@ spec:
               requests:
                 cpu: 10m
                 memory: 128Mi
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: &port 8080
+
     # route — see routing.md for the full route block
 ```
 
@@ -91,6 +93,7 @@ image → env → envFrom → probes → securityContext → resources
 ## Rules
 
 - `metadata.name` always uses `&app` anchor; reference with `*app` in `service.app.controller`, `healthChecks`, and `backendRefs`.
+- A blank line above and below each multi-line top-level key of `values:` (`controllers`, `service`, `route`, `persistence`, …), and none inside them. Consecutive one-line keys (`installCRDs: true`) stay together with no blank line between them. A comment above a key stays attached to it, so the blank line goes above the comment.
 - `maxHistory: 2` always.
 - `interval: 15m`, `timeout: 5m` always.
 - Controller name matches the app name (same as `metadata.name`).

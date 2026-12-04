@@ -22,6 +22,7 @@ spec:
   values:
     defaultPodOptions:
       priorityClassName: system-node-critical
+
     controllers:
       gdp:
         type: daemonset
@@ -48,6 +49,7 @@ spec:
                   - count: 1000
                     paths:
                       - path: /dev/net/tun
+
     persistence:
       dev:
         type: hostPath

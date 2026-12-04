@@ -21,6 +21,7 @@ spec:
   maxHistory: 2
   values:
     fullnameOverride: renovate-operator
+
     route:
       enabled: true
       hostnames:
@@ -29,5 +30,6 @@ spec:
         - name: internal
           namespace: network
           sectionName: websecure
+
     webhook:
       enabled: false

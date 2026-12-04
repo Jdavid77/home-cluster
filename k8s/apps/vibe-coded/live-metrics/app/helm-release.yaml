@@ -23,6 +23,7 @@ spec:
   values:
     defaultPodOptions:
       automountServiceAccountToken: true
+
     controllers:
       *app:
         replicas: 1
@@ -72,12 +73,14 @@ spec:
                 memory: 150Mi
               requests:
                 cpu: 50m
+
     service:
       main:
         controller: *app
         ports:
           http:
             port: &port 8080
+
     route:
       main:
         parentRefs:
@@ -91,6 +94,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         type: configMap
@@ -100,9 +104,11 @@ spec:
             frontend:
               - path: /usr/share/nginx/html/config
                 readOnly: true
+
     serviceAccount:
       *app:
         enabled: true
+
     rbac:
       roles:
         live-metrics-role:

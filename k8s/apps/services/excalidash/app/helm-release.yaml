@@ -26,6 +26,7 @@ spec:
         runAsGroup: 1001
         fsGroup: 1001
         fsGroupChangePolicy: OnRootMismatch
+
     controllers:
       excalidash:
         annotations:
@@ -72,12 +73,14 @@ spec:
                   timeoutSeconds: 10
                   failureThreshold: 3
               readiness: *probes-frontend
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: *port
+
     route:
       main:
         hostnames: ["excalidash.jnobrega.com"]
@@ -89,6 +92,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         enabled: true

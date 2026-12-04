@@ -54,12 +54,14 @@ spec:
                 memory: 250Mi
               limits:
                 memory: 750Mi
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: &port 8484
+
     route:
       app:
         hostnames:
@@ -76,6 +78,7 @@ spec:
             timeouts:
               request: 0s # websocket, never time out
               backendRequest: 0s # websocket, never time out
+
     persistence:
       data:
         existingClaim: *app

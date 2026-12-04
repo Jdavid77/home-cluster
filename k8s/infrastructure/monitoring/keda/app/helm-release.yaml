@@ -22,6 +22,7 @@ spec:
   values:
     crds:
       install: true
+
     prometheus:
       metricServer:
         enabled: true

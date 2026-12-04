@@ -27,6 +27,7 @@ spec:
         runAsUser: 65534
         runAsGroup: 65534
         seccompProfile: {type: RuntimeDefault}
+
     controllers:
       flux-mirror:
         type: cronjob
@@ -79,6 +80,7 @@ spec:
                 memory: 512Mi
               limits:
                 memory: 1Gi
+
     persistence:
       config:
         type: configMap
@@ -104,5 +106,6 @@ spec:
         globalMounts:
           - path: /var/run/secrets/zot
             readOnly: true
+
     serviceAccount:
       flux-mirror: {}

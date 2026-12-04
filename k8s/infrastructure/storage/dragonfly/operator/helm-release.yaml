@@ -14,17 +14,22 @@ spec:
         tag: v1.8.0
   values:
     replicaCount: 1
+
     crds:
       install: true
       keep: true
+
     rbacProxy:
       enabled: false
+
     serviceMonitor:
       enabled: true
+
     podSecurityContext:
       runAsUser: 1000
       runAsGroup: 1000
       runAsNonRoot: true
+
     manager:
       resources:
         requests:

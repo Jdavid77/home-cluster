@@ -33,6 +33,7 @@ spec:
         runAsUser: 1002
         seccompProfile:
           type: RuntimeDefault
+
     controllers:
       *app:
         annotations:
@@ -81,12 +82,14 @@ spec:
               - -b
               - 0.0.0.0:8084
               - shelfmark.main:app
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: *port
+
     route:
       main:
         parentRefs:
@@ -100,6 +103,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         enabled: true

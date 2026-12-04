@@ -19,29 +19,39 @@ spec:
     global:
       nodeSelector:
         node-role.kubernetes.io/control-plane: ""
+
     tolerations:
       - key: node-role.kubernetes.io/control-plane
         effect: NoSchedule
+
     installCRDs: true
+
     securityContext:
       runAsNonRoot: true
+
     enableCertificateOwnerRef: true
     automountServiceAccountToken: false
+
     serviceAccount:
       automountServiceAccountToken: false
+
     extraArgs:
       - --dns01-recursive-nameservers=1.1.1.1:53,9.9.9.9:53
       - --dns01-recursive-nameservers-only
+
     replicaCount: 2
     podDnsPolicy: 'None'
+
     podDnsConfig:
       nameservers:
         - '1.1.1.1'
         - '9.9.9.9'
+
     prometheus:
       enabled: true
       servicemonitor:
         enabled: true
+
     volumes:
       - name: serviceaccount-token
         projected:
@@ -61,10 +71,12 @@ spec:
                     fieldRef:
                       apiVersion: v1
                       fieldPath: metadata.namespace
+
     volumeMounts:
       - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
         name: serviceaccount-token
         readOnly: true
+
     webhook:
       tolerations:
         - key: node-role.kubernetes.io/control-plane
@@ -99,6 +111,7 @@ spec:
         - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
           name: serviceaccount-token
           readOnly: true
+
     cainjector:
       tolerations:
         - key: node-role.kubernetes.io/control-plane
@@ -136,6 +149,7 @@ spec:
         - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
           name: serviceaccount-token
           readOnly: true
+
     startupapicheck:
       tolerations:
         - key: node-role.kubernetes.io/control-plane

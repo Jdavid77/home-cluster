@@ -20,6 +20,7 @@ spec:
         # OMV /models export only accepts the OMV user 1002 / group users (100).
         user: 1002
         defaultFSGroup: 100
+
     modelCache:
       mode: shared
       existingClaim: llmkube-model-cache

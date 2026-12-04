@@ -22,6 +22,7 @@ spec:
   values:
     config:
       cfPagesProject: k8s-schemas-jnobrega
+
     externalSecret:
       enabled: true
       secretStoreRef:
@@ -37,15 +38,18 @@ spec:
           remoteRef:
             key: /crd-schema-publisher/cloudflare
             property: CLOUDFLARE_ACCOUNT_ID
+
     grafana:
       dashboard:
         enabled: true
+
     resources:
       requests:
         cpu: 50m
         memory: 100Mi
       limits:
         memory: 500Mi
+
     metrics:
       podMonitor:
         enabled: true

@@ -66,12 +66,14 @@ spec:
               requests:
                 cpu: 10m
                 memory: 256Mi
+
     service:
       app:
         controller: *app
         ports:
           http:
             port: *port
+
     route:
       main:
         annotations:
@@ -91,6 +93,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       config:
         enabled: true

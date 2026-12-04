@@ -26,7 +26,9 @@ spec:
       - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
       - --kubelet-use-node-status-port
       - --metric-resolution=15s
+
     metrics:
       enabled: false
+
     serviceMonitor:
       enabled: false

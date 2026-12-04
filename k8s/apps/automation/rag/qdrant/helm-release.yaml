@@ -28,6 +28,7 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
         fsGroup: 1000
+
     controllers:
       qdrant:
         # RWO hostpath volume: a surge pod could not mount it
@@ -77,6 +78,7 @@ spec:
                 memory: 256Mi
               limits:
                 memory: 2Gi
+
     service:
       app:
         controller: *app
@@ -85,6 +87,7 @@ spec:
             port: *port
           grpc:
             port: 6334
+
     route:
       app:
         parentRefs:
@@ -109,6 +112,7 @@ spec:
           - backendRefs:
               - name: *app
                 port: *port
+
     persistence:
       storage:
         type: persistentVolumeClaim

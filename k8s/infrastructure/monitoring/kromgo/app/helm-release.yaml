@@ -20,10 +20,13 @@ spec:
             subject: '^https://github.com/home-operations/kromgo.*$'
   values:
     existingConfigMap: kromgo-configmap
+
     deploymentAnnotations:
       reloader.stakater.com/auto: "true"
+
     serviceAccount:
       create: false
+
     httpRoute:
       enabled: true
       parentRefs:
@@ -36,6 +39,7 @@ spec:
         - path:
             type: PathPrefix
             value: /
+
     monitoring:
       serviceMonitor:
         enabled: true

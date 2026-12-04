@@ -17,6 +17,7 @@ spec:
   values:
     alloy:
       enabled: false
+
     engines:
       local:
         lvm:
@@ -26,6 +27,7 @@ spec:
       replicated:
         mayastor:
           enabled: false
+
     localpv-provisioner:
       analytics:
         enabled: false
@@ -43,20 +45,27 @@ spec:
         basePath: *basePath
       rbac:
         create: true
+
     loki:
       enabled: false
+
     lvm-localpv:
       enabled: false
+
     mayastor:
       enabled: false
+
     minio:
       enabled: false
+
     openebs-crds:
       csi:
         volumeSnapshots:
           enabled: false
           keep: false
+
     preUpgradeHook:
       enabled: false
+
     zfs-localpv:
       enabled: false

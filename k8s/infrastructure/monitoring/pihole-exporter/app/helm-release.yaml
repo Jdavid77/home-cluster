@@ -51,12 +51,14 @@ spec:
                 cpu: 15m
               limits:
                 memory: 60M
+
     service:
       pihole-exporter:
         controller: pihole-exporter
         ports:
           http:
             port: *port
+
     serviceMonitor:
       pihole-exporter:
         serviceName: pihole-exporter

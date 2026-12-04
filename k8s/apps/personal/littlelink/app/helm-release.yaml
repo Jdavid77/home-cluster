@@ -65,12 +65,14 @@ spec:
                 memory: 64M
               limits:
                 memory: 100M
+
     service:
       app:
         controller: littlelink
         ports:
           http:
             port: &port 3000
+
     route:
       main:
         hostnames: ["links.jnobrega.com"]

@@ -24,6 +24,7 @@ spec:
       hostname: "tailscale-operator"
       defaultTags:
         - "tag:k8s"
+
     apiServerProxyConfig:
       mode: "true"
   valuesFrom:

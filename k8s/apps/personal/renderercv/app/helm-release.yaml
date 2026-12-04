@@ -25,6 +25,7 @@ spec:
       imagePullSecrets:
         - name: zot-rendercv-pull
       automountServiceAccountToken: false
+
     controllers:
       *app :
         replicas: 1
@@ -72,6 +73,7 @@ spec:
               runAsUser: 101
               runAsGroup: 101
               seccompProfile: {type: RuntimeDefault}
+
     service:
       code-server:
         controller: *app
@@ -83,6 +85,7 @@ spec:
         ports:
           http:
             port: &nginxPort 8080
+
     route:
       code:
         parentRefs:
@@ -108,6 +111,7 @@ spec:
           - backendRefs:
               - name: renderercv-nginx
                 port: *nginxPort
+
     persistence:
       nginx:
         enabled: true

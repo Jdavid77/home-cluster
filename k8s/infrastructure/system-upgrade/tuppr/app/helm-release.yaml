@@ -21,6 +21,7 @@ spec:
             subject: "^https://github.com/home-operations/tuppr/.*$"
   values:
     replicaCount: 2
+
     monitoring:
       serviceMonitor:
         enabled: true
