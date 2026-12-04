@@ -45,7 +45,6 @@ spec:
               PAPERLESS_CONSUMER_RECURSIVE: "true"
               PAPERLESS_CONSUMER_SUBDIRS_AS_TAGS: "true"
               PAPERLESS_ENABLE_HTTP_REMOTE_USER: "false"
-              PAPERLESS_SOCIALACCOUNT_ALLOW_SIGNUPS: "true"
               PAPERLESS_OCR_LANGUAGES: por
               PAPERLESS_OCR_LANGUAGE: por
               PAPERLESS_PORT: &port 8000
@@ -54,7 +53,6 @@ spec:
               PAPERLESS_TASK_WORKERS: 2
               PAPERLESS_TIME_ZONE: Europe/Lisbon
               PAPERLESS_URL: https://paperless.jnobrega.com
-              PAPERLESS_APPS: allauth.socialaccount.providers.openid_connect
               PAPERLESS_OCR_USER_ARGS: '{"invalidate_digital_signatures": true}'
             envFrom: *envFrom
             resources:
