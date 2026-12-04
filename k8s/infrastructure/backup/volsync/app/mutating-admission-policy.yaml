@@ -45,7 +45,7 @@ spec:
                 name: "jitter",
                 image: "ghcr.io/home-operations/busybox:1.38.0@sha256:ff88728f0d5fe50a9984f6cc04d7d1185590b628f29ef4e6a3ec8cae7169e0c8",
                 imagePullPolicy: "IfNotPresent",
-                command: ["sh", "-c", "sleep $(shuf -i 0-300 -n 1)"]
+                command: ["sh", "-c", "s=$(shuf -i 0-300 -n 1); echo jitter: sleeping ${s}s; sleep $s"]
               }
             }
           ]
