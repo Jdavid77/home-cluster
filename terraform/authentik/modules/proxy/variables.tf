@@ -22,3 +22,9 @@ variable "authentik_proxy_application_description" {
   description = "Application Description"
   default     = "This is an Proxy Provider for the application"
 }
+
+variable "authentik_proxy_access_groups" {
+  type        = list(string)
+  description = "Groups created for this application and bound to it. Only their members can open it. Null creates <app-name>-users; an empty list leaves the app open to every user."
+  default     = null
+}
