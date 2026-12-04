@@ -15,4 +15,4 @@ spec:
   to:
     - group: ""
       kind: Service
-      name: ak-outpost-proxy
+      name: authentik-server

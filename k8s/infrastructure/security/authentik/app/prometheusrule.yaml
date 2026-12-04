@@ -9,10 +9,10 @@ spec:
     - name: authentik.outpost.rules
       rules:
         - alert: AuthentikOutpostDisconnected
-          expr: sum(authentik_outposts_connected{outpost="proxy"}) == 0
+          expr: sum(authentik_outposts_connected{outpost="authentik Embedded Outpost"}) == 0
           for: 2m
           labels:
             severity: high
           annotations:
-            summary: Authentik proxy outpost is disconnected
-            description: The Authentik outpost "proxy" has been disconnected for more than 2 minutes.
+            summary: Authentik embedded outpost is disconnected
+            description: The Authentik embedded outpost has been disconnected for more than 2 minutes.
