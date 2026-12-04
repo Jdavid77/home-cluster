@@ -3,6 +3,7 @@ import os
 import sys
 
 from checks.hr_order import check_helm_release_order
+from checks.hr_spacing import check_helm_release_spacing
 from checks.ks_order import check_ks_yaml_order
 from checks.llm_agent_auth import check_llm_agent_auth
 from checks.schema_comments import check_schema_comments
@@ -45,6 +46,13 @@ if __name__ == "__main__":
         print(f"[Check 4] Chat HTTPRoute missing from the llm-agent-auth targetRefs — {len(auth_issues)} route(s):")
         for filepath, route in auth_issues:
             print(f"  {filepath} [{route}]")
+
+    spacing_issues = check_helm_release_spacing()
+    if spacing_issues:
+        all_passed = False
+        print(f"[Check 5] helm-release.yaml blank lines between the top-level values keys — {len(spacing_issues)} file(s):")
+        for filepath, keys in spacing_issues:
+            print(f"  {filepath} [above: {', '.join(keys)}]")
 
     if all_passed:
         print("All checks passed.")
