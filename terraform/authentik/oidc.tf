@@ -9,22 +9,6 @@ locals {
       authentik_oidc_redirect_uris           = [{ url = "https://grafana.${local.external_host}/login/generic_oauth" }]
     },
     {
-      authentik_oidc_application_name        = "Paperless-Ngx"
-      authentik_oidc_application_icon_url    = "https://avatars.githubusercontent.com/u/99562962?s=280&v=4"
-      authentik_oidc_application_description = "Paperless OAuth application"
-      authentik_oidc_client_type             = "confidential"
-      authentik_oidc_sub_mode                = "hashed_user_id"
-      authentik_oidc_redirect_uris           = [{ url = "https://paperless.${local.external_host}/accounts/oidc/authentik/login/callback/" }]
-    },
-    {
-      authentik_oidc_application_name        = "Grist"
-      authentik_oidc_application_icon_url    = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfk_azr3viemtVCXVBck6Hd0QcYWBUwY72DQ&s"
-      authentik_oidc_application_description = "Grist OAuth application"
-      authentik_oidc_client_type             = "confidential"
-      authentik_oidc_sub_mode                = "hashed_user_id"
-      authentik_oidc_redirect_uris           = [{ url = "https://sheets.${local.external_host}/oauth2/callback" }]
-    },
-    {
       authentik_oidc_application_name        = "Linkding"
       authentik_oidc_application_icon_url    = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/linkding.png"
       authentik_oidc_application_description = "Linkding OAuth application"
