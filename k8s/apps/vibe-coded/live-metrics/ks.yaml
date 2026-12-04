@@ -4,11 +4,11 @@ kind: Kustomization
 metadata:
   name: live-metrics-dashboard
 spec:
-  targetNamespace: default
+  targetNamespace: vibe-coded
   dependsOn:
     - name: envoy
       namespace: network
-  path: ./k8s/apps/default/live-metrics/app
+  path: ./k8s/apps/vibe-coded/live-metrics/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
@@ -17,7 +17,7 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: kubernetes-live-metrics-dashboard
-      namespace: default
+      namespace: vibe-coded
   wait: true
   interval: 30m
   retryInterval: 2m

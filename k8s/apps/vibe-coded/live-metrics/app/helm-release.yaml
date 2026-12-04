@@ -31,7 +31,7 @@ spec:
           backend:
             image:
               repository: ghcr.io/jdavid77/kubernetes-live-metrics-dashboard-backend
-              tag: v2026.11.23.04 # {"$imagepolicy": "default:kubernetes-live-metrics-dashboard-backend:tag"}
+              tag: v2026.11.23.04 # {"$imagepolicy": "vibe-coded:kubernetes-live-metrics-dashboard-backend:tag"}
             env:
               CORS_ORIGIN: https://live.jnobrega.com
               PORT: "8000"
@@ -55,7 +55,7 @@ spec:
           frontend:
             image:
               repository: ghcr.io/jdavid77/kubernetes-live-metrics-dashboard-frontend
-              tag: v2026.11.23.04 # {"$imagepolicy": "default:kubernetes-live-metrics-dashboard-frontend:tag"}
+              tag: v2026.11.23.04 # {"$imagepolicy": "vibe-coded:kubernetes-live-metrics-dashboard-frontend:tag"}
             probes:
               liveness: &probes
                 enabled: false
