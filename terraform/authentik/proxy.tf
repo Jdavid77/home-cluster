@@ -23,6 +23,17 @@ module "proxy" {
   authentik_proxy_external_host        = each.value.authentik_proxy_external_host
 }
 
+data "authentik_outpost" "embedded" {
+  name = "authentik Embedded Outpost"
+}
+
+resource "authentik_outpost_provider_attachment" "embedded" {
+  for_each = module.proxy
+
+  outpost           = data.authentik_outpost.embedded.id
+  protocol_provider = each.value.proxy_provider_id
+}
+
 data "authentik_service_connection_kubernetes" "local" {
   name = "Local Kubernetes Cluster"
 }
