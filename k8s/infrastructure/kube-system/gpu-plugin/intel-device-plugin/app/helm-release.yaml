@@ -13,7 +13,7 @@ spec:
       interval: 5m
       url: oci://ghcr.io/intel/helm-charts/intel-device-plugins-operator
       ref:
-        tag: 0.37.2
+        tag: 0.37.3
   values:
     manager:
       devices:
