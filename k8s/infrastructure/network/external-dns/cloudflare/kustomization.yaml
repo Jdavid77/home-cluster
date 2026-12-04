@@ -4,5 +4,4 @@ kind: Kustomization
 resources:
   - helm-release.yaml
   - secret.yaml
-  - dnsendpoint.yaml
   - grafanadashboard.yaml
