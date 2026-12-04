@@ -4,4 +4,5 @@ kind: Kustomization
 resources:
   - helm-release.yaml
   - prometheusrule.yaml
+  - referencegrant.yaml
   - secret.yaml
