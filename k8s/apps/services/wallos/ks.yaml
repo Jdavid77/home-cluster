@@ -2,39 +2,30 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app filebrowser
+  name: &app wallos
 spec:
-  targetNamespace: default
+  targetNamespace: services
   dependsOn:
-    - name: external-secrets-store
-      namespace: external-secrets
     - name: volsync
       namespace: backup
     - name: envoy
       namespace: network
-  path: ./k8s/apps/default/filebrowser/app
+  path: ./k8s/apps/services/wallos/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: filebrowser
+    name: wallos
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
-      name: filebrowser
-      namespace: default
-  healthCheckExprs:
-    - apiVersion: external-secrets.io/v1
-      kind: ExternalSecret
-      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
-      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
+      name: wallos
+      namespace: services
   components:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
-    - ../../../../components/keda
   postBuild:
     substitute:
       APP: *app
-      DEPENDS_ON: "nfs"
       VOLSYNC_PGID: &uid "568"
       VOLSYNC_PUID: *uid
       VOLSYNC_CACHE_CAPACITY: 512Mi

@@ -2,40 +2,35 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app linkding
+  name: &app vaultwarden
 spec:
-  targetNamespace: default
+  targetNamespace: services
   dependsOn:
-    - name: volsync
-      namespace: backup
-    - name: envoy
-      namespace: network
     - name: external-secrets-store
       namespace: external-secrets
-  path: ./k8s/apps/default/linkding/app
+    - name: envoy
+      namespace: network
+  path: ./k8s/apps/services/vaultwarden/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: linkding
+    name: vaultwarden
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
-      name: linkding
-      namespace: default
+      name: vaultwarden
+      namespace: services
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ExternalSecret
       failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
   components:
-    - ../../../../components/volsync/local
-    - ../../../../components/volsync/remote
+    - ../../../../components/keda
   postBuild:
     substitute:
       APP: *app
-      VOLSYNC_PGID: &uid "568"
-      VOLSYNC_PUID: *uid
-      VOLSYNC_CACHE_CAPACITY: 1Gi
+      DEPENDS_ON: "postgres"
   wait: true
   interval: 30m
   retryInterval: 2m

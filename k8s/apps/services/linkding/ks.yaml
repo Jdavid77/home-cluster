@@ -2,9 +2,9 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app mealie
+  name: &app linkding
 spec:
-  targetNamespace: default
+  targetNamespace: services
   dependsOn:
     - name: volsync
       namespace: backup
@@ -12,16 +12,16 @@ spec:
       namespace: network
     - name: external-secrets-store
       namespace: external-secrets
-  path: ./k8s/apps/default/mealie/app
+  path: ./k8s/apps/services/linkding/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: mealie
+    name: linkding
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
-      name: mealie
-      namespace: default
+      name: linkding
+      namespace: services
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ExternalSecret
@@ -30,14 +30,12 @@ spec:
   components:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
-    - ../../../../components/keda
   postBuild:
     substitute:
       APP: *app
-      DEPENDS_ON: "postgres"
-      VOLSYNC_PGID: &uid "100"
-      VOLSYNC_PUID: "1002"
-      VOLSYNC_CACHE_CAPACITY: 512Mi
+      VOLSYNC_PGID: &uid "568"
+      VOLSYNC_PUID: *uid
+      VOLSYNC_CACHE_CAPACITY: 1Gi
   wait: true
   interval: 30m
   retryInterval: 2m

@@ -2,32 +2,41 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app wallos
+  name: &app mealie
 spec:
-  targetNamespace: default
+  targetNamespace: services
   dependsOn:
     - name: volsync
       namespace: backup
     - name: envoy
       namespace: network
-  path: ./k8s/apps/default/wallos/app
+    - name: external-secrets-store
+      namespace: external-secrets
+  path: ./k8s/apps/services/mealie/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: wallos
+    name: mealie
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
-      name: wallos
-      namespace: default
+      name: mealie
+      namespace: services
+  healthCheckExprs:
+    - apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
+      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
   components:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
+    - ../../../../components/keda
   postBuild:
     substitute:
       APP: *app
-      VOLSYNC_PGID: &uid "568"
-      VOLSYNC_PUID: *uid
+      DEPENDS_ON: "postgres"
+      VOLSYNC_PGID: &uid "100"
+      VOLSYNC_PUID: "1002"
       VOLSYNC_CACHE_CAPACITY: 512Mi
   wait: true
   interval: 30m
