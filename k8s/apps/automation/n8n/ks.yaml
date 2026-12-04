@@ -33,13 +33,11 @@ spec:
     - ../../../../components/volsync/local
     - ../../../../components/volsync/remote
     - ../../../../components/keda
-    - ../../../../components/middlewares/authentik
     - ../../../../components/storage/dragonfly
   postBuild:
     substitute:
       APP: *app
       DEPENDS_ON: "postgres"
-      EXT_AUTH_TARGET: n8n-form
       VOLSYNC_PGID: &uid "1000"
       VOLSYNC_PUID: *uid
       VOLSYNC_CACHE_CAPACITY: 1Gi
