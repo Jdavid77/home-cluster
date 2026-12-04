@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "test-mcp": {
+    "home-mcp": {
       "type": "http",
       "url": "https://mcp.jnobrega.com/mcp",
       "oauth": {
