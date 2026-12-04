@@ -13,6 +13,12 @@ k8s/{tree}/{namespace}/{app}/
     └── secret.yaml          # ExternalSecret (opt-in)
 ```
 
+## Choosing the namespace
+
+The namespace is the user's decision. Don't pick one: list the namespace folders under `k8s/apps/` and `k8s/infrastructure/`, and ask the user which one the app belongs in, or whether it needs a new one. Nothing goes in `default`.
+
+A new namespace folder needs a `namespace.yaml` and a `kustomization.yaml` that sets `namespace:` and lists `./namespace.yaml` and the apps' `ks.yaml` files. Copy the components from a sibling namespace in the same tree.
+
 ## `app/kustomization.yaml`
 
 Schema comment rules are defined in `schema-comments.md`.

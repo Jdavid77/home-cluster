@@ -113,13 +113,13 @@ kind: Kustomization
 metadata:
   name: &app my-app
 spec:
-  targetNamespace: default
+  targetNamespace: my-namespace
   dependsOn:
     - name: envoy
       namespace: network
     - name: external-secrets-store
       namespace: external-secrets
-  path: ./k8s/apps/default/my-app/app
+  path: ./k8s/apps/my-namespace/my-app/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
@@ -128,7 +128,7 @@ spec:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
       name: *app
-      namespace: default
+      namespace: my-namespace
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ExternalSecret

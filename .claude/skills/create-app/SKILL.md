@@ -13,7 +13,7 @@ Ask the user for anything not already provided. Do not guess — stop and ask.
 
 **Always required:**
 - App name (e.g. `mealie`)
-- Target namespace (e.g. `default`, `media`, `automation`)
+- Target namespace: list the namespace folders under `k8s/apps/` and `k8s/infrastructure/` and ask which one the app belongs in, or whether it needs a new one (see `.agents/conventions/app/app-structure.md`). Never choose it yourself.
 - Container image + tag with digest (`repo/image:tag@sha256:<digest>`)
 - Container port
 
