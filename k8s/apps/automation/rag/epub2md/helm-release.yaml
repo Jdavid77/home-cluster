@@ -41,7 +41,7 @@ spec:
           app:
             image:
               repository: ghcr.io/jdavid77/epub2md
-              tag: v2026.12.05.02 # {"$imagepolicy": "automation:epub2md:tag"}
+              tag: v2026.12.05.03 # {"$imagepolicy": "automation:epub2md:tag"}
             securityContext:
               runAsNonRoot: true
               runAsUser: 1002
