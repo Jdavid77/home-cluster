@@ -5,6 +5,9 @@ metadata:
   name: renovate-github
   namespace: development
 spec:
+  # Only repos tagged with the renovate topic
+  discoverTopics:
+    - renovate
   discoveryFilters:
     - "Jdavid77/*"
   extraEnv:
@@ -14,10 +17,6 @@ spec:
       value: '["pnpm run bundle"]'
     - name: RENOVATE_PLATFORM_COMMIT
       value: "true"
-    # Skip repos without a Renovate config. requireConfig alone still opens
-    # an onboarding PR on them, so onboarding is off too.
-    - name: RENOVATE_REQUIRE_CONFIG
-      value: required
     - name: RENOVATE_ONBOARDING
       value: "false"
     - name: DOCKERHUB_USERNAME
