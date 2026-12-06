@@ -84,7 +84,7 @@ spec:
             url: https://bookmarks.jnobrega.com/health
         parentRefs:
           - kind: Gateway
-            name: external
+            name: internal
             namespace: network
             sectionName: websecure
         hostnames:

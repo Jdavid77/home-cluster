@@ -36,7 +36,7 @@ spec:
           hostnames:
             - "auth.jnobrega.com"
           parentRefs:
-            - name: external
+            - name: internal
               namespace: network
               sectionName: websecure
       metrics:
