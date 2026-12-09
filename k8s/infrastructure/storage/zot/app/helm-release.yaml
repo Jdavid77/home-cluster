@@ -14,7 +14,7 @@ spec:
       interval: 15m
       url: oci://ghcr.io/project-zot/helm-charts/zot
       ref:
-        tag: 0.1.135
+        tag: 0.1.136
   values:
     replicaCount: 1
     mountConfig: true
