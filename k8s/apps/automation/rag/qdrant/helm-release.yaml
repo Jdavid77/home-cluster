@@ -39,7 +39,7 @@ spec:
           app:
             image:
               repository: docker.io/qdrant/qdrant
-              tag: v1.20.2-unprivileged@sha256:f60765106f26981dabc593d88fe4d0c8138893442c7c59d62257390891b65277
+              tag: v1.20.3-unprivileged@sha256:0a1e0b01002a7d5d4f5f4d8a6e04ab2df7ae42f796ff1483e2dfc4b8c2aa0dc3
             env:
               QDRANT__TELEMETRY_DISABLED: "true"
             probes:
