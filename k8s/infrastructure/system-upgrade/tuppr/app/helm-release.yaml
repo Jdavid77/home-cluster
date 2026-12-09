@@ -13,7 +13,7 @@ spec:
       interval: 15m
       url: oci://ghcr.io/home-operations/charts/tuppr
       ref:
-        tag: 0.5.14
+        tag: 0.5.16
       verify:
         provider: cosign
         matchOIDCIdentity:
