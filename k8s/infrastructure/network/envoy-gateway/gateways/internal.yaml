@@ -24,6 +24,8 @@ spec:
       lbipam.cilium.io/ips: 192.168.1.251
     labels:
       cilium.l2.announce: "true"
+      # Envoy copies these onto the proxy pods; lets them reach the OMV web UI on the NAS
+      egress.jnobrega.com/nas: allow
   listeners:
     - name: web
       protocol: HTTP

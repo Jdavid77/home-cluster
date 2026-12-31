@@ -20,6 +20,10 @@ spec:
             subject: "^https://github.com/bjw-s-labs/.*$"
   maxHistory: 2
   values:
+    defaultPodOptions:
+      labels:
+        egress.jnobrega.com/nas: allow
+
     controllers:
       doc2vec:
         # One scheduler only, and a restart kills any crawl in progress
@@ -146,7 +150,7 @@ spec:
       tmp:
         type: emptyDir
         advancedMounts:
-          *app:
+          *app :
             app:
               - path: /tmp
 
@@ -156,7 +160,7 @@ spec:
         server: 192.168.1.84
         path: /k8s/rag-book-ingests
         advancedMounts:
-          *app:
+          *app :
             app:
               - path: /books
                 readOnly: true
@@ -166,6 +170,6 @@ spec:
         medium: Memory
         sizeLimit: 1Gi
         advancedMounts:
-          *app:
+          *app :
             browser:
               - path: /dev/shm

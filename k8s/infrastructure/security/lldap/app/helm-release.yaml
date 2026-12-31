@@ -20,6 +20,10 @@ spec:
           - issuer: "^https://token.actions.githubusercontent.com$"
             subject: "^https://github.com/bjw-s-labs/.*$"
   values:
+    defaultPodOptions:
+      labels:
+        egress.jnobrega.com/nas: allow
+
     controllers:
       lldap:
         replicas: 2

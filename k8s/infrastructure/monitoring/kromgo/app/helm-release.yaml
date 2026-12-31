@@ -29,8 +29,10 @@ spec:
 
     httpRoute:
       enabled: true
+      # Internal only: the README badges are published to the badges branch by the
+      # kromgo-badges workflow, so nothing needs to reach kromgo from the internet
       parentRefs:
-        - name: external
+        - name: internal
           namespace: network
           sectionName: websecure
       hostnames:

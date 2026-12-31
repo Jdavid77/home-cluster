@@ -65,7 +65,7 @@ spec:
       main:
         hostnames: ["pdf.jnobrega.com"]
         parentRefs:
-          - name: external
+          - name: internal
             namespace: network
             sectionName: websecure
         rules:

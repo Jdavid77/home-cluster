@@ -20,6 +20,10 @@ spec:
             subject: "^https://github.com/bjw-s-labs/.*$"
   maxHistory: 2
   values:
+    defaultPodOptions:
+      labels:
+        egress.jnobrega.com/nas: allow
+
     controllers:
       adventurelog:
         annotations:

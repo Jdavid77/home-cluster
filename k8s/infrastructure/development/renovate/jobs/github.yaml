@@ -19,18 +19,6 @@ spec:
       value: "true"
     - name: RENOVATE_ONBOARDING
       value: "false"
-    - name: DOCKERHUB_USERNAME
-      valueFrom:
-        secretKeyRef:
-          name: renovate-secret
-          key: DOCKERHUB_USERNAME
-    - name: DOCKERHUB_TOKEN
-      valueFrom:
-        secretKeyRef:
-          name: renovate-secret
-          key: DOCKERHUB_TOKEN
-    - name: RENOVATE_HOST_RULES
-      value: '[{"hostType":"docker","matchHost":"docker.io","username":"$(DOCKERHUB_USERNAME)","password":"$(DOCKERHUB_TOKEN)"}]'
   image: ghcr.io/renovatebot/renovate:45.6.3
   parallelism: 5
   resources:

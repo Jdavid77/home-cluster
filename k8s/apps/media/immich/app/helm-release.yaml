@@ -53,6 +53,8 @@ spec:
                   name: immich-configmap
         pod:
           enableServiceLinks: false
+          labels:
+            egress.jnobrega.com/nas: allow
           securityContext:
             runAsUser: 1002
             runAsGroup: 100

@@ -38,7 +38,7 @@ spec:
 - `creationPolicy: Owner`, `deletionPolicy: "Delete"` always.
 - `engineVersion: v2` always.
 - Secret name follows pattern `{app}-secret`; use `&name` anchor.
-- Akeyless key paths follow pattern `/{app}/{purpose}` (e.g. `/mealie/db`, `/postgres/super-user`).
+- Akeyless key paths follow pattern `/{app}/{purpose}` (e.g. `/mealie/db`, `/postgres/main`).
 
 ## `healthCheckExprs` entry in `ks.yaml`
 

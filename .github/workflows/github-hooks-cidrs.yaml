@@ -1,0 +1,71 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: GitHub Hooks CIDRs
+
+# Keeps the webhook allowlist in the github-webhook component in sync with the "hooks"
+# ranges GitHub publishes at https://api.github.com/meta, and opens a PR when they change.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: 0 6 * * * # Every day
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: Sync GitHub hooks CIDRs
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Generate Token
+        uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: "${{ secrets.BOT_APP_ID }}"
+          private-key: "${{ secrets.BOT_APP_PRIVATE_KEY }}"
+
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Update the allowlist and open a PR
+        env:
+          FILE: k8s/components/middlewares/github-webhook/security-policy.yaml
+          BRANCH: github-hooks-cidrs
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |-
+          set -euo pipefail
+
+          # One YAML list item per range, in the order GitHub publishes them
+          cidrs="$(curl -fsS --max-time 30 https://api.github.com/meta \
+            | jq -r '.hooks[] | "            - " + .')"
+          if [ -z "$cidrs" ]; then
+            echo "::error::GitHub returned no hooks ranges"
+            exit 1
+          fi
+
+          # The list is the last thing in the file: keep everything up to and including
+          # "clientCIDRs:", then write the current ranges after it
+          sed -i '/^ *clientCIDRs:$/q' "$FILE"
+          printf '%s\n' "$cidrs" >> "$FILE"
+
+          if git diff --quiet -- "$FILE"; then
+            echo "The allowlist is up to date"
+            exit 0
+          fi
+          git diff -- "$FILE"
+
+          git config user.name "${{ steps.app-token.outputs.app-slug }}[bot]"
+          git config user.email "${{ steps.app-token.outputs.app-slug }}[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -qm "chore: update github webhook cidrs" -- "$FILE"
+          git push -qf origin "$BRANCH"
+
+          if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --head "$BRANCH" \
+              --title "chore: update github webhook cidrs" \
+              --body "GitHub changed the \`hooks\` ranges at https://api.github.com/meta. This updates the allowlist used by every public webhook route (\`k8s/components/middlewares/github-webhook\`)."
+          fi

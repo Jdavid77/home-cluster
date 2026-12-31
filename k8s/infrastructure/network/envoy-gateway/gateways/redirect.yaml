@@ -10,6 +10,9 @@ spec:
     - name: internal
       namespace: network
       sectionName: web
+    - name: external
+      namespace: network
+      sectionName: web
   rules:
     - filters:
         - type: RequestRedirect

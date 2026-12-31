@@ -9,6 +9,10 @@ terraform {
       source  = "hashicorp/http"
       version = "3.6.3"
     }
+    random = {
+      source  = "hashicorp/random"
+      version = "3.9.1"
+    }
     sops = {
       source  = "carlpett/sops"
       version = "~> 1.0"

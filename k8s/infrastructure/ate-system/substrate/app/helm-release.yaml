@@ -85,4 +85,14 @@ spec:
       # Default-deny: agents in the kagent atespace may read Secrets in automation.
       namespacePolicies:
         - atespace: automation
-          allowedNamespaces: [automation]
+          allowedNamespaces: [automation] # The chart can't set pod labels; ate-api-server connects to Postgres on the NAS
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: ate-api-server
+            patch: |-
+              - op: add
+                path: /spec/template/metadata/labels/egress.jnobrega.com~1nas
+                value: allow

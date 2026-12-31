@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/gateway.envoyproxy.io/securitypolicy_v1alpha1.json
+# Only lets GitHub's webhook servers reach a public webhook route.
+# Targets the HTTPRoute ${APP}-webhook; set GITHUB_WEBHOOK_ROUTE to target another one.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: ${APP}-github-allowlist
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: ${GITHUB_WEBHOOK_ROUTE:-${APP}-webhook}
+  authorization:
+    defaultAction: Deny
+    rules:
+      - action: Allow
+        principal:
+          # The "hooks" ranges from https://api.github.com/meta.
+          # Kept up to date by .github/workflows/github-hooks-cidrs.yaml; don't edit by hand.
+          clientCIDRs:
+            - 9.234.106.48/28
+            - 9.234.98.160/28
+            - 9.234.98.176/28
+            - 192.30.252.0/22
+            - 185.199.108.0/22
+            - 140.82.112.0/20
+            - 143.55.64.0/20
+            - 2a0a:a440::/29
+            - 2606:50c0::/32

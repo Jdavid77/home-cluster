@@ -27,6 +27,7 @@ spec:
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
   components:
     - ../../../../components/storage/dragonfly
+    - ../../../../components/middlewares/github-webhook
   postBuild:
     substitute:
       APP: atlantis

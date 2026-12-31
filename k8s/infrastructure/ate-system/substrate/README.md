@@ -30,17 +30,21 @@ substrate-db ──────────────────────�
 
 | Path | Keys | Used by |
 |---|---|---|
-| `/postgres/super-user` | `POSTGRES_SUPER_USER`, `POSTGRES_SUPER_PASS` | db-init Job (superuser of the NAS Postgres; creates the database and roles) |
+| `/postgres/main` | `POSTGRES_SUPER_USER`, `POSTGRES_SUPER_PASS` | db-init Job (superuser of the NAS Postgres; creates the database and roles) |
 | `/substrate/db` | `SUBSTRATE_OWNER_PASS`, `SUBSTRATE_READWRITE_PASS` | db-init Job, ate-api-server connection strings |
 | `/kagent/db` | `KAGENT_OWNER_PASS`, `KAGENT_READWRITE_PASS` | db-init Job, kagent connection strings |
 | `/garage/key` | `GARAGE_KEY_ID`, `GARAGE_KEY_SECRET` | atelet (`substrate-atelet-secret`) |
-| `/substrate/service-dns-ca-pool` | CA pool | podcert |
-| `/substrate/pod-identity-ca-pool` | CA pool | podcert |
-| `/substrate/postgres-ca-pool` | CA pool | podcert (required at startup, even though Postgres uses password auth) |
-| `/substrate/actor-id-ca-pool` | CA pool | substrate |
-| `/substrate/actor-id-jwt-pool` | JWT signing pool | substrate |
-| `/substrate/actor-id-ca-certs` | CA certs | substrate |
-| `/substrate/egress-mitm-ca-pool` | `pool`, `tls.crt`, `tls.key` | atenet-egress (HTTPS interception) |
+
+### SOPS secrets
+
+The CA and JWT pools generated with the `kubectl ate` CLI are SOPS-encrypted Secrets in this folder. Each file's comments show the command that generates the value. Edit a file with `sops <file>`. To add one, write it in plaintext, then run `sops -e -i <file>` before committing.
+
+| File | Secret | Keys |
+|---|---|---|
+| `podcert/ca-secrets.sops.yaml` | `service-dns-ca-pool`, `pod-identity-ca-pool`, `postgres-ca-pool` | `pool` (`postgres-ca-pool` is required at startup, even though Postgres uses password auth) |
+| `app/ca-secrets.sops.yaml` | `actor-id-ca-pool`, `actor-id-jwt-pool` | `pool` |
+| | `actor-id-ca-certs` | `ca_crt` |
+| | `egress-mitm-ca-pool` | `pool`, `tls.crt`, `tls.key` (atenet-egress HTTPS interception) |
 
 Secret rotation is not automated yet.
 

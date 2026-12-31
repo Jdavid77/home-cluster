@@ -62,8 +62,14 @@ spec:
             env:
               BLOCK_MALICIOUS: "off" # save 300MB of RAM; https://github.com/qdm12/gluetun/issues/2054
               TZ: Europe/Lisbon
-              VPN_SERVICE_PROVIDER: nordvpn
-              VPN_TYPE: openvpn
+              VPN_SERVICE_PROVIDER: protonvpn
+              VPN_TYPE: wireguard
+              PORT_FORWARD_ONLY: "on"
+              VPN_PORT_FORWARDING: "on"
+              # Proton's forwarded port changes on reconnect; push it to qBittorrent and bind qBittorrent to the tunnel.
+              # {{PORTS}}/{{VPN_INTERFACE}} are gluetun placeholders, escaped because app-template runs tpl on env values.
+              VPN_PORT_FORWARDING_UP_COMMAND: >-
+                /bin/sh -c 'wget -O- --retry-connrefused --post-data "json={\"listen_port\":{{`{{PORTS}}`}},\"current_network_interface\":\"{{`{{VPN_INTERFACE}}`}}\",\"random_port\":false,\"upnp\":false}" http://127.0.0.1:8080/api/v2/app/setPreferences 2>&1'
               FIREWALL_INPUT_PORTS: *port
               FIREWALL_OUTBOUND_SUBNETS: 10.244.0.0/16,10.96.0.0/12
               UPDATER_PERIOD: 24h

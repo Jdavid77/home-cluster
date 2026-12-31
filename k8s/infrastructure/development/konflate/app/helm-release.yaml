@@ -31,7 +31,7 @@ spec:
     httpRoute:
       enabled: true
       parentRefs:
-        - name: external
+        - name: internal
           namespace: network
           sectionName: websecure
       hostnames:
@@ -40,6 +40,18 @@ spec:
     monitoring:
       serviceMonitor:
         enabled: true
+
+    persistence:
+      enabled: true
+      storageClass: openebs-hostpath
+      size: 5Gi
+
+    networkPolicy:
+      enabled: true
+      type: cilium
+
+    nodeSelector:
+      kubernetes.io/hostname: localstorage-worker1
 
     resources:
       requests:

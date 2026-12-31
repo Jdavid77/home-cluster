@@ -1,12 +1,12 @@
 {
-  "name": "Home Cluster",
-  "dockerComposeFile": "compose.yaml",
-  "service": "dev",
-  "workspaceFolder": "/workspaces/home-cluster",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
-    "ghcr.io/roul/devcontainer-features/bitwarden-cli:1": {}
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
   },
-  "remoteEnv": {
-    "SOPS_AGE_KEY_FILE": "/home/vscode/.config/sops/age/keys.txt"
+  "containerEnv": {
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1",
+    "DISABLE_AUTOUPDATER": "1"
   }
+
 }

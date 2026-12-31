@@ -22,6 +22,8 @@ spec:
   values:
     defaultPodOptions:
       automountServiceAccountToken: true
+      labels:
+        egress.jnobrega.com/nas: allow
       securityContext:
         runAsNonRoot: true
         runAsUser: 65534

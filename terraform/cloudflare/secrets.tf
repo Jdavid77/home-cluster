@@ -1,4 +1,4 @@
-# API token: Account Filter Lists Edit (account), Zone WAF Edit and Zone Read (jnobrega.com)
+# API token: Account Filter Lists Edit and Cloudflare Tunnel Edit (account), Zone WAF Edit, DNS Edit and Zone Read (jnobrega.com)
 data "sops_file" "secrets" {
   source_file = ".env"
   input_type  = "dotenv"

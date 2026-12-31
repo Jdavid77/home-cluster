@@ -33,6 +33,12 @@ spec:
   sourceRef:
     kind: ExternalArtifact
     name: addons
+  components:
+    - ../../../../components/middlewares/github-webhook
+  postBuild:
+    substitute:
+      APP: flux
+      GITHUB_WEBHOOK_ROUTE: webhook-receiver
   wait: true
   interval: 30m
   retryInterval: 2m

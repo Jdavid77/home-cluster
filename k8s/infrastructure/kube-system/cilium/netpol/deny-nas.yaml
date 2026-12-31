@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+# Blocks every pod from reaching the OMV NAS, unless the pod has the label
+# egress.jnobrega.com/nas: allow (see allow-nas.yaml).
+# Deny rules always win over allow rules in Cilium, so the opt-out has to live here,
+# in the selector, rather than in an allow policy.
+# Only pods are selected: NFS volumes are mounted by the kubelet on the node, so they keep working.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: deny-nas
+spec:
+  endpointSelector:
+    matchExpressions:
+      - key: egress.jnobrega.com/nas
+        operator: NotIn
+        values:
+          - allow
+  # Only add the deny; don't put the selected pods into default-deny
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egressDeny:
+    - toCIDR:
+        - 192.168.1.84/32

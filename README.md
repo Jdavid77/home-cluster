@@ -11,13 +11,13 @@
 
 <div align="center">
 
-[![Talos](https://kromgo.jnobrega.com/badges/talos_version?style=for-the-badge)](https://talos.dev)
-[![Kubernetes](https://kromgo.jnobrega.com/badges/kubernetes_version?style=for-the-badge)](https://kubernetes.io)
-[![Flux](https://kromgo.jnobrega.com/badges/flux_version?style=for-the-badge)](https://fluxcd.io)
+[![Talos](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJdavid77%2Fhome-cluster%2Fbadges%2Ftalos_version.json&style=for-the-badge)](https://talos.dev)
+[![Kubernetes](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJdavid77%2Fhome-cluster%2Fbadges%2Fkubernetes_version.json&style=for-the-badge)](https://kubernetes.io)
+[![Flux](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJdavid77%2Fhome-cluster%2Fbadges%2Fflux_version.json&style=for-the-badge)](https://fluxcd.io)
 
-[![Uptime](https://kromgo.jnobrega.com/badges/cluster_uptime_days?style=for-the-badge)](#)
-[![Age](https://kromgo.jnobrega.com/badges/cluster_age_days?style=for-the-badge)](#)
-[![Alerts](https://kromgo.jnobrega.com/badges/cluster_alert_count?style=for-the-badge)](#)
+[![Uptime](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJdavid77%2Fhome-cluster%2Fbadges%2Fcluster_uptime_days.json&style=for-the-badge)](#)
+[![Age](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJdavid77%2Fhome-cluster%2Fbadges%2Fcluster_age_days.json&style=for-the-badge)](#)
+[![Alerts](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FJdavid77%2Fhome-cluster%2Fbadges%2Fcluster_alert_count.json&style=for-the-badge)](#)
 
 </div>
 
@@ -30,7 +30,7 @@ This repository contains the configuration for my home Kubernetes cluster — a 
 - **[topf](https://github.com/postfinance/topf)** generates and maintains Talos machine configs
 - **[Flux](https://fluxcd.io/)** continuously reconciles the cluster state from this repository
 - **[Renovate](https://docs.renovatebot.com/)** automates dependency updates via pull requests
-- **[Terraform](https://www.terraform.io/)** provisions external dependencies (Akeyless, Authentik, Cloudflare, Garage)
+- **[Terraform](https://www.terraform.io/)** provisions external dependencies (Authentik, Cloudflare, Garage)
 
 ---
 
@@ -160,7 +160,7 @@ These tools complement the Kubernetes infrastructure by providing essential func
             <tr>
                 <td><img width="32" src="https://icon.icepanel.io/Technology/svg/HashiCorp-Terraform.svg" alt="Terraform logo" /></td>
                 <td><a href="https://www.terraform.io/">Terraform</a></td>
-                <td>IAC tool for automating the provisioning and management of outside dependencies (Akeyless, Authentik, Cloudflare, Garage).</td>
+                <td>IAC tool for automating the provisioning and management of outside dependencies (Authentik, Cloudflare, Garage).</td>
             </tr>
     </table>
 

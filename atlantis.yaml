@@ -9,15 +9,6 @@ workflows:
         - plan
         #  run: terraform show -json $PLANFILE | /plugins/tfplan2md --render-target github
 projects:
-  - name: akeyless
-    dir: terraform/akeyless
-    workspace: default
-    workflow: upgrade
-    autoplan:
-      when_modified:
-        - "*.tf"
-        - ".env"
-      enabled: true
   - name: authentik
     dir: terraform/authentik
     workspace: default

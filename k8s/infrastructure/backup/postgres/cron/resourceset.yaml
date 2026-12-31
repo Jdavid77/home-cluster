@@ -99,6 +99,8 @@ spec:
           retries: 3
       values:
         defaultPodOptions:
+          labels:
+            egress.jnobrega.com/nas: allow
           securityContext:
             runAsNonRoot: true
             runAsUser: 1001

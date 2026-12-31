@@ -18,6 +18,8 @@ spec:
     global:
       podAnnotations:
         secret.reloader.stakater.com/reload: &secret authentik-secret
+      podLabels:
+        egress.jnobrega.com/nas: allow
       envFrom:
         - secretRef:
             name: *secret

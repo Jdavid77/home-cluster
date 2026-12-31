@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Kromgo Badges
+
+# kromgo is only reachable inside the cluster, so the self-hosted runner reads every
+# badge defined in its config and publishes them as shields.io endpoint JSON on the
+# `badges` branch. The branch is force-pushed with a single parentless commit, so it
+# never grows. Only scheduled and manual triggers: never run PR code on this runner.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: 17 * * * * # Every hour
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    name: Publish badges
+    runs-on: home-ops-runner
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+          sparse-checkout: k8s/infrastructure/monitoring/kromgo/app/config/config.yaml
+          sparse-checkout-cone-mode: false
+
+      - name: Publish badges
+        env:
+          KROMGO_URL: http://kromgo.monitoring.svc.cluster.local:8080
+          CONFIG: k8s/infrastructure/monitoring/kromgo/app/config/config.yaml
+          GH_TOKEN: ${{ github.token }}
+        run: |-
+          set -euo pipefail
+          out="$(mktemp -d)"
+
+          # Every badge id in kromgo's config, so new badges are picked up automatically
+          for id in $(sed -n 's/^ *- id: *//p' "$CONFIG"); do
+            if curl -fsS --max-time 10 "$KROMGO_URL/badges/$id?format=shields" -o "$out/$id.json"; then
+              echo "Fetched $id"
+            else
+              echo "::warning::Could not read $id from kromgo"
+              rm -f "$out/$id.json"
+            fi
+          done
+
+          if ! ls "$out"/*.json >/dev/null 2>&1; then
+            echo "::error::No badges could be read from kromgo"
+            exit 1
+          fi
+
+          cd "$out"
+          git init -q -b badges
+          git add .
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -qm "chore: update kromgo badges"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
+          echo "Published $(ls *.json | wc -l) badges to the badges branch"

@@ -1,4 +1,3 @@
----
 # Creates the shared `kagent` database on the NAS (if missing) and provisions
 # both schemas in it: `substrate` and `kagent`, each with its owner/read-write
 # roles and login users. Each setup.sql is idempotent and must run in a single
@@ -12,6 +11,9 @@ metadata:
 spec:
   backoffLimit: 6
   template:
+    metadata:
+      labels:
+        egress.jnobrega.com/nas: allow
     spec:
       restartPolicy: OnFailure
       containers:

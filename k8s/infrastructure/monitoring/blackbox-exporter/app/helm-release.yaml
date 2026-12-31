@@ -16,6 +16,11 @@ spec:
       ref:
         tag: 12.0.0
   values:
+    # Probes Postgres, NFS and immich on the NAS
+    pod:
+      labels:
+        egress.jnobrega.com/nas: allow
+
     config:
       modules:
         tcp_connect:

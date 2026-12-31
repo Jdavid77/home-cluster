@@ -21,6 +21,9 @@ spec:
     # ---------------------------------------------------------------------------
     controller:
       replicas: 2
+      # Connects to Postgres on the NAS
+      podLabels:
+        egress.jnobrega.com/nas: allow
       pdb:
         enabled: true
       substrateClientCertificate:
@@ -98,7 +101,7 @@ spec:
           - target:
               kind: ModelConfig
               name: default-model-config
-            patch: |
+            patch: |-
               - op: add
                 path: /spec/actorJwt
                 value:

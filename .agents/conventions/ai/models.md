@@ -113,7 +113,7 @@ Every agent names its model in `spec.modelConfig.name`. None use `default-model-
 ## Provider keys
 
 - One ExternalSecret per provider, named `agentgateway-{provider}`, with the key in an `Authorization` entry. This is an exception to the naming in `../app/external-secrets.md`.
-- New providers use `/agentgateway/{provider}` in Akeyless. `/kagent/openrouter` and `/kagent/cloudflare` predate this and stay.
+- Provider keys live at `/agentgateway/{provider}` in Akeyless.
 - Give the key the narrowest permission the provider offers, and a spend cap if there is one.
 - Only the backend references the key, never a `ModelConfig`.
 

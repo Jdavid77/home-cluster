@@ -77,7 +77,7 @@ spec:
       main:
         hostnames: ["links.jnobrega.com"]
         parentRefs:
-          - name: external
+          - name: internal
             namespace: network
             sectionName: websecure
         rules:

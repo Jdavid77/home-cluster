@@ -2,35 +2,28 @@
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: &app vaultwarden
+  name: cloudflared-tunnel
 spec:
-  targetNamespace: services
+  targetNamespace: network
   dependsOn:
+    - name: external-dns-cloudflare
     - name: external-secrets-store
       namespace: external-secrets
-    - name: envoy
-      namespace: network
-  path: ./k8s/apps/services/vaultwarden/app
+  path: ./k8s/infrastructure/network/cloudflared/app
   prune: true
   sourceRef:
     kind: ExternalArtifact
-    name: vaultwarden
+    name: cloudflared
   healthChecks:
     - apiVersion: helm.toolkit.fluxcd.io/v2
       kind: HelmRelease
-      name: vaultwarden
-      namespace: services
+      name: cloudflared
+      namespace: network
   healthCheckExprs:
     - apiVersion: external-secrets.io/v1
       kind: ExternalSecret
       failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
       current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
-  components:
-    - ../../../../components/keda
-  postBuild:
-    substitute:
-      APP: *app
-      DEPENDS_ON: "postgres"
   wait: true
   interval: 30m
   retryInterval: 2m

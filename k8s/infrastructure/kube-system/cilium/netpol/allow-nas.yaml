@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+# Allows pods with the label egress.jnobrega.com/nas: allow to reach the OMV NAS.
+# Add the label to the pod (e.g. app-template's defaultPodOptions.labels), not to the Deployment.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: allow-nas
+spec:
+  endpointSelector:
+    matchLabels:
+      egress.jnobrega.com/nas: allow
+  # Only add the allow; don't restrict the rest of the pod's egress
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egress:
+    - toCIDR:
+        - 192.168.1.84/32

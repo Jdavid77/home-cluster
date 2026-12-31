@@ -27,9 +27,6 @@ metadata:
   name: substrate-podcert
 spec:
   targetNamespace: podcertificate-controller-system
-  dependsOn:
-    - name: external-secrets-store
-      namespace: external-secrets
   path: ./k8s/infrastructure/ate-system/substrate/podcert
   prune: true
   sourceRef:
@@ -40,11 +37,6 @@ spec:
       kind: HelmRelease
       name: substrate-podcert
       namespace: podcertificate-controller-system
-  healthCheckExprs:
-    - apiVersion: external-secrets.io/v1
-      kind: ExternalSecret
-      failed: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSyncedError')
-      current: status.conditions.filter(e, e.type == 'Ready').all(e, e.reason == 'SecretSynced')
   wait: true
   interval: 30m
   retryInterval: 2m
@@ -110,8 +102,7 @@ spec:
       APP: *app
       DEPENDS_ON: "postgres"
       KEDA_TARGETS: >-
-        ate-api-server, ate-controller, ate-idp-server:2,
-        atenet-egress, atenet-router, k8s-credential-provider
+        ate-api-server, ate-controller, ate-idp-server:2, atenet-egress, atenet-router, k8s-credential-provider
   wait: true
   interval: 30m
   retryInterval: 2m
