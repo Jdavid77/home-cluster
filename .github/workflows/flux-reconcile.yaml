@@ -21,22 +21,39 @@ jobs:
     permissions:
       contents: read
       id-token: write # GitHub OIDC token, verified by the Flux receiver
+    env:
+      RECEIVER: gh-receiver
+      NAMESPACE: flux-system
     steps:
-      - name: Notify the Flux receiver
-        env:
-          RECEIVER: gh-receiver
-          NAMESPACE: flux-system
+      - name: Get an OIDC token for this job
         run: |-
           set -euo pipefail
-
-          # OIDC token for this job, with the receiver's default audience
+          # Audience must match the receiver's (the default, notification-controller)
           token="$(curl -fsS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
             "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=notification-controller" | jq -r .value)"
+          if [ -z "${token}" ] || [ "${token}" = "null" ]; then
+            echo "::error::GitHub returned no OIDC token (is id-token: write set?)"
+            exit 1
+          fi
           echo "::add-mask::${token}"
+          echo "OIDC_TOKEN=${token}" >> "${GITHUB_ENV}"
 
-          # generic-oidc webhook path: sha256sum(name + namespace)
-          path="$(printf '%s' "${RECEIVER}${NAMESPACE}" | sha256sum | cut -d' ' -f1)"
+      - name: Work out the webhook path
+        id: path
+        run: |-
+          # generic-oidc webhook path: sha256sum(name + namespace); not secret
+          echo "path=/hook/$(printf '%s' "${RECEIVER}${NAMESPACE}" | sha256sum | cut -d' ' -f1)" >> "${GITHUB_OUTPUT}"
 
-          curl -fsS -X POST -H "Authorization: Bearer ${token}" \
-            "http://webhook-receiver.${NAMESPACE}.svc.cluster.local/hook/${path}"
-          echo "Flux notified of ${GITHUB_SHA}"
+      - name: Notify the Flux receiver
+        env:
+          URL: http://webhook-receiver.${{ env.NAMESPACE }}.svc.cluster.local${{ steps.path.outputs.path }}
+        run: |-
+          # Show Flux's answer either way: on a 401 it names the failing validation
+          status="$(curl -sS -o response.txt -w '%{http_code}' --max-time 30 \
+            -X POST -H "Authorization: Bearer ${OIDC_TOKEN}" "${URL}")"
+          cat response.txt; echo
+          if [ "${status}" -ge 300 ]; then
+            echo "::error::Flux receiver returned HTTP ${status}"
+            exit 1
+          fi
+          echo "Flux notified of ${GITHUB_SHA} (HTTP ${status})"
