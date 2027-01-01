@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Akeyless Token Test
+
+# Temporary: checks that the Akeyless JWT login works and can read the konflate push
+# token, without calling konflate. Never prints the token. Delete once it passes.
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner to use (home-ops-runner if the auth method has Allowed Client IPs)
+        type: choice
+        options:
+          - home-ops-runner
+          - ubuntu-latest
+        default: home-ops-runner
+
+jobs:
+  test:
+    name: Fetch konflate push token
+    runs-on: ${{ inputs.runner }}
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token for the Akeyless JWT login
+    steps:
+      - name: Get konflate push token
+        id: akeyless
+        uses: akeyless-community/akeyless-github-action@a24ec175da29f6d0b6856c4bb4190d819973ece6 # v1.3.2
+        with:
+          access-id: ${{ secrets.AKEYLESS_GITHUB_ACCESS_ID }}
+          static-secrets: |
+            - name: /github/konflate-push-token
+              output-name: KONFLATE_PUSH_TOKEN
+          export-secrets-to-environment: false
+
+      - name: Check the token
+        env:
+          KONFLATE_PUSH_TOKEN: ${{ steps.akeyless.outputs.KONFLATE_PUSH_TOKEN }}
+        run: |-
+          if [ -z "$KONFLATE_PUSH_TOKEN" ]; then
+            echo "::error::The action returned an empty token"
+            exit 1
+          fi
+          # A fingerprint, not the token: compare it with
+          #   printf %s "$TOKEN" | sha256sum | cut -c1-12
+          echo "Got a token of ${#KONFLATE_PUSH_TOKEN} characters," \
+            "sha256 starts with $(printf %s "$KONFLATE_PUSH_TOKEN" | sha256sum | cut -c1-12)"
