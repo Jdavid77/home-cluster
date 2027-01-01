@@ -20,11 +20,6 @@ spec:
       kind: HelmRelease
       name: konflate
       namespace: development
-  components:
-    - ../../../../components/middlewares/github-webhook
-  postBuild:
-    substitute:
-      APP: konflate
   wait: true
   interval: 30m
   retryInterval: 2m

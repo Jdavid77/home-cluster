@@ -1,0 +1,43 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Konflate
+
+# konflate isn't reachable from the internet, so instead of a GitHub webhook the
+# self-hosted runner asks it to re-render a PR as soon as the PR changes.
+# PRs from forks are skipped: they must never run on the in-cluster runner.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    branches: [main]
+    paths: ["k8s/**"]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.number }}
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    name: Refresh PR render
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: home-ops-runner
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token for the Akeyless JWT login
+    steps:
+      - name: Get konflate push token
+        id: akeyless
+        uses: akeyless-community/akeyless-github-action@a24ec175da29f6d0b6856c4bb4190d819973ece6 # v1.3.2
+        with:
+          access-id: ${{ secrets.AKEYLESS_GITHUB_ACCESS_ID }}
+          static-secrets: |
+            - name: /github/konflate-push-token
+              output-name: KONFLATE_PUSH_TOKEN
+          export-secrets-to-environment: false
+
+      - name: Refresh PR render
+        env:
+          KONFLATE_PUSH_TOKEN: ${{ steps.akeyless.outputs.KONFLATE_PUSH_TOKEN }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |-
+          curl -fsS -X POST \
+            -H "Authorization: Bearer ${KONFLATE_PUSH_TOKEN}" \
+            "http://konflate.development.svc.cluster.local:8080/api/prs/${PR_NUMBER}/refresh"
