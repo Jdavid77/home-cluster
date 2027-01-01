@@ -16,7 +16,7 @@ spec:
       - action: Allow
         principal:
           # The "hooks" ranges from https://api.github.com/meta.
-          # Kept up to date by .github/workflows/github-hooks-cidrs.yaml; don't edit by hand.
+          # Keep in sync with that list.
           clientCIDRs:
             - 9.234.106.48/28
             - 9.234.98.160/28

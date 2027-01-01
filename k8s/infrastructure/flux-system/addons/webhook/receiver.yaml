@@ -1,15 +1,21 @@
 # yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/notification.toolkit.fluxcd.io/receiver_v1.json
+# Called by .github/workflows/flux-reconcile.yaml from the in-cluster runner, so it's never
+# exposed to the internet. Instead of a shared secret, the caller sends the job's GitHub
+# OIDC token, which Flux verifies against GitHub and the claims below.
+# Webhook path: /hook/sha256sum("gh-receiver" + "flux-system"); it isn't secret.
 apiVersion: notification.toolkit.fluxcd.io/v1
 kind: Receiver
 metadata:
   name: gh-receiver
 spec:
-  type: github
-  events:
-    - "ping"
-    - "push"
-  secretRef:
-    name: webhook-token
+  type: generic-oidc
+  oidcProviders:
+    - issuerURL: https://token.actions.githubusercontent.com
+      validations:
+        - expression: "claims.repository == 'Jdavid77/home-cluster'"
+          message: "only this repository may trigger a reconcile"
+        - expression: "claims.ref == 'refs/heads/main'"
+          message: "only pushes to main may trigger a reconcile"
   resources:
     - apiVersion: source.toolkit.fluxcd.io/v1
       kind: GitRepository
@@ -18,8 +24,4 @@ spec:
     - apiVersion: kustomize.toolkit.fluxcd.io/v1
       kind: Kustomization
       name: home-cluster
-      namespace: flux-system
-    - apiVersion: kustomize.toolkit.fluxcd.io/v1
-      kind: Kustomization
-      name: apps
       namespace: flux-system

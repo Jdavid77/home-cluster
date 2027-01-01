@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Flux Reconcile
+
+# Flux's receiver isn't reachable from the internet, so instead of a GitHub webhook the
+# self-hosted runner tells it about each push to main. Flux verifies the job's GitHub
+# OIDC token (see k8s/infrastructure/flux-system/addons/webhook/receiver.yaml), so no
+# secret is involved. If the runner is down, Flux still polls Git on its own interval.
+on:
+  push:
+    branches: [main]
+    paths: ["k8s/**"]
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  reconcile:
+    name: Trigger Flux reconcile
+    runs-on: home-ops-runner
+    permissions:
+      contents: read
+      id-token: write # GitHub OIDC token, verified by the Flux receiver
+    steps:
+      - name: Notify the Flux receiver
+        env:
+          RECEIVER: gh-receiver
+          NAMESPACE: flux-system
+        run: |-
+          set -euo pipefail
+
+          # OIDC token for this job, with the receiver's default audience
+          token="$(curl -fsS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=notification-controller" | jq -r .value)"
+          echo "::add-mask::${token}"
+
+          # generic-oidc webhook path: sha256sum(name + namespace)
+          path="$(printf '%s' "${RECEIVER}${NAMESPACE}" | sha256sum | cut -d' ' -f1)"
+
+          curl -fsS -X POST -H "Authorization: Bearer ${token}" \
+            "http://webhook-receiver.${NAMESPACE}.svc.cluster.local/hook/${path}"
+          echo "Flux notified of ${GITHUB_SHA}"
