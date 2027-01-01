@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+# Allows kube-dns.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: allow-dns
+spec:
+  endpointSelector:
+    matchLabels:
+      egress.jnobrega.com/dns: allow
+  # Only adds to what the pod may reach; never puts it into default-deny itself
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP

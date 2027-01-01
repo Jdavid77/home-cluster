@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+# Lets runner pods labelled egress.jnobrega.com/flux-receiver: allow reach Flux's webhook
+# receiver, for .github/workflows/flux-reconcile.yaml. The webhook-receiver Service
+# forwards port 80 to 9292. Applies in actions-runner-system only.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-flux-receiver
+spec:
+  endpointSelector:
+    matchLabels:
+      egress.jnobrega.com/flux-receiver: allow
+  # Only adds to what the pod may reach; never puts it into default-deny itself
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: flux-system
+            app: notification-controller
+      toPorts:
+        - ports:
+            - port: "9292"
+              protocol: TCP

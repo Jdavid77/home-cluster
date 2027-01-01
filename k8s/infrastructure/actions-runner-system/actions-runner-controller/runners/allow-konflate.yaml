@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
+# Lets runner pods labelled egress.jnobrega.com/konflate: allow reach konflate's HTTP port,
+# for .github/workflows/konflate.yaml. Applies in actions-runner-system only.
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-konflate
+spec:
+  endpointSelector:
+    matchLabels:
+      egress.jnobrega.com/konflate: allow
+  # Only adds to what the pod may reach; never puts it into default-deny itself
+  enableDefaultDeny:
+    egress: false
+    ingress: false
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: development
+            app.kubernetes.io/name: konflate
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP

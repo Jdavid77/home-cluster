@@ -4,3 +4,7 @@ kind: Kustomization
 resources:
   - ./deny-nas.yaml
   - ./allow-nas.yaml
+  - ./deny-default.yaml
+  - ./allow-dns.yaml
+  - ./allow-internet.yaml
+  - ./allow-kube-apiserver.yaml

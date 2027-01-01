@@ -16,6 +16,9 @@ spec:
       type: kubernetes
       minRunners: 1
       maxRunners: 3
+      # Destinations this runner may reach, as egress.jnobrega.com/<name>: allow
+      # labels on its pods (see .agents/conventions/app/network-policies.md)
+      egress: [dns, internet, kube-apiserver, konflate, flux-receiver, kromgo]
       envs:
         - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
           value: "false"
@@ -28,6 +31,7 @@ spec:
       type: kubernetes
       minRunners: 1
       maxRunners: 2
+      egress: [dns, internet, kube-apiserver]
       envs:
         - name: ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER
           value: "false"
@@ -78,6 +82,13 @@ spec:
                 storage: 5Gi
           <<- end >>
         template:
+          metadata:
+            labels:
+              # Runners run workflow (and PR) code: no egress except what's listed
+              egress.jnobrega.com/default: deny
+              <<- range $dest := inputs.egress >>
+              egress.jnobrega.com/<< $dest >>: allow
+              <<- end >>
           spec:
             <<- if eq inputs.type "kubernetes" >>
             securityContext:

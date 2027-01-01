@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://k8s-schemas-jnobrega.pages.dev/cilium.io/ciliumclusterwidenetworkpolicy_v2.json
+# Pods labelled egress.jnobrega.com/default: deny start with no egress at all.
+# Each destination is opened by an allow-<destination>.yaml policy, in this folder for
+# shared ones or next to the pods for app-specific ones, matched by the pod label
+# egress.jnobrega.com/<destination>: allow.
+# See .agents/conventions/app/network-policies.md.
+apiVersion: cilium.io/v2
+kind: CiliumClusterwideNetworkPolicy
+metadata:
+  name: deny-default
+spec:
+  endpointSelector:
+    matchLabels:
+      egress.jnobrega.com/default: deny
+  # An empty rule matches nothing: the selected pods get default-deny egress
+  egress:
+    - {}
